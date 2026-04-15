@@ -1,9 +1,9 @@
-"use client";
-
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform, useSpring } from "framer-motion";
 import { Layout } from "lucide-react";
+import Particles, { initParticlesEngine } from "@tsparticles/react";
+import { loadSlim } from "@tsparticles/slim";
 
 import awsLogo from "../assets/aws-logo.png";
 import azureLogo from "../assets/azure-logo.png";
@@ -292,10 +292,20 @@ const HeroSection = ({ onOpen }) => {
 
     const [currentIndex, setCurrentIndex] = useState(0);
     const [currentWordIndex, setCurrentWordIndex] = useState(0);
+    const [init, setInit] = useState(false);
     const navigate = useNavigate();
     const shouldAnimate = !useReducedMotion();
 
     const rotatingWords = ["Transformation", "Innovation", "Excellence", "Growth", "Success"];
+
+    // Initialize particles engine
+    useEffect(() => {
+        initParticlesEngine(async (engine) => {
+            await loadSlim(engine);
+        }).then(() => {
+            setInit(true);
+        });
+    }, []);
 
     useEffect(() => {
         const t = setInterval(() => setCurrentIndex((p) => (p + 1) % SLIDES.length), 10000);
@@ -314,9 +324,58 @@ const HeroSection = ({ onOpen }) => {
 
     return (
         <section
-            className="relative w-full min-h-screen flex flex-col items-center pt-32 px-6 sm:px-10"
+            className="relative w-full min-h-screen flex flex-col items-center pt-32 px-6 sm:px-10 overflow-hidden"
             style={{ backgroundColor: tokens.bgSurface }}
         >
+            {/* ── BACKGROUND PARTICLES ── */}
+            {init && (
+                <Particles
+                    id="tsparticles"
+                    className="absolute inset-0 z-0"
+                    options={{
+                        fpsLimit: 120,
+                        interactivity: {
+                            events: {
+                                onClick: { enable: false },
+                                onHover: { enable: true, mode: "grab" },
+                                resize: { enable: true },
+                            },
+                            modes: {
+                                grab: {
+                                    distance: 140,
+                                    links: { opacity: 0.3 }
+                                },
+                            },
+                        },
+                        particles: {
+                            color: { value: tokens.brand },
+                            links: {
+                                color: tokens.brand,
+                                distance: 150,
+                                enable: true,
+                                opacity: 0.2,
+                                width: 1,
+                            },
+                            move: {
+                                direction: "none",
+                                enable: true,
+                                outModes: { default: "bounce" },
+                                random: false,
+                                speed: 0.6,
+                                straight: false,
+                            },
+                            number: {
+                                density: { enable: true, area: 800 },
+                                value: 40,
+                            },
+                            opacity: { value: 0.2 },
+                            shape: { type: "circle" },
+                            size: { value: { min: 1, max: 3 } },
+                        },
+                        detectRetina: true,
+                    }}
+                />
+            )}
             {/* ── FLOATING LOGOS ── */}
             <div className="absolute inset-0 max-w-[1100px] mx-auto pointer-events-none z-10">
                 <FloatingLogoCard
