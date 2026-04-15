@@ -136,9 +136,9 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      
+
       <div className="absolute inset-0 dotted-grid opacity-[0.03] pointer-events-none" />
-      
+
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 relative z-10">
 
