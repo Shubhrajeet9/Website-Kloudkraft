@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import LegalModal from "./LegalModal";
-import logo from "../assets/kloudkraft-logo.png";
+import logo from "../assets/Kloudkraft-logo.png";
 
 const Footer = () => {
   const [activeModal, setActiveModal] = useState(null);

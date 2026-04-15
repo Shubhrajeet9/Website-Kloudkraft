@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "../assets/kloudkraft-logo.png";
+import logo from "../assets/Kloudkraft-logo.png";
 
 
 // Menu button for mobile
