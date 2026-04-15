@@ -6,7 +6,6 @@ import GcpLogo from "../assets/gcp-logo.png";
 import DatabricksLogo from "../assets/databricks-logo.png";
 
 const AnimatedCards = () => {
-    // Apple-style smooth spring
     const transition = { type: "spring", stiffness: 200, damping: 20 };
 
     const partners = [
@@ -15,8 +14,6 @@ const AnimatedCards = () => {
             name: "AWS",
             tag: "Advanced Partner",
             desc: "Scalable, secure, and high-performance cloud infrastructure.",
-            gradient: "from-orange-400/20 to-amber-300/20",
-            hoverBorder: "group-hover:border-orange-200/50",
             iconBg: "bg-orange-50",
             link: "https://aws.amazon.com/partners/services-tiers/"
         },
@@ -25,8 +22,6 @@ const AnimatedCards = () => {
             name: "Google Cloud",
             tag: "Premier Partner",
             desc: "Advanced AI, ML, and data analytics for intelligent solutions.",
-            gradient: "from-blue-400/20 to-cyan-300/20",
-            hoverBorder: "group-hover:border-blue-200/50",
             iconBg: "bg-blue-50",
             link: "https://partners.cloud.google.com/"
         },
@@ -35,8 +30,6 @@ const AnimatedCards = () => {
             name: "Microsoft Azure",
             tag: "Solutions Partner",
             desc: "Enterprise-grade secure cloud services for digital transformation.",
-            gradient: "from-sky-400/20 to-indigo-300/20",
-            hoverBorder: "group-hover:border-sky-200/50",
             iconBg: "bg-sky-50",
             link: "https://partner.microsoft.com/en-US/"
         },
@@ -45,25 +38,19 @@ const AnimatedCards = () => {
             name: "Databricks",
             tag: "Data Partner",
             desc: "Unified data, analytics, and AI on lakehouse architecture.",
-            gradient: "from-red-400/20 to-rose-300/20",
-            hoverBorder: "group-hover:border-red-200/50",
             iconBg: "bg-red-50",
             link: "https://www.databricks.com/partners/partner-program"
         },
     ];
 
     return (
-        <section className="relative py-24 lg:py-32 overflow-hidden">
-            {/* Background Atmosphere - iOS style mesh gradients */}
-            <div className="absolute inset-0 bg-[#F5F5F7] z-0">
-                <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-100/60 rounded-full blur-[120px] mix-blend-multiply filter animate-pulse" style={{ animationDuration: '8s' }} />
-                <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-purple-100/60 rounded-full blur-[120px] mix-blend-multiply filter animate-pulse" style={{ animationDuration: '10s' }} />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-50/50 rounded-full blur-[100px]" />
-            </div>
+        <section className="relative py-24 lg:py-32 bg-[#f5f5f5] overflow-hidden">
+            {/* Subtle background texture */}
+            <div className="absolute inset-0 dotted-grid opacity-[0.03] pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
                 {/* Title Section */}
-                <div className="text-center mb-20 lg:mb-24">
+                <div className="text-center mb-16 lg:mb-20">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
@@ -71,27 +58,23 @@ const AnimatedCards = () => {
                         viewport={{ once: true }}
                         className="inline-block"
                     >
-                        {/* iOS Pill Badge */}
-                        <span className="px-4 py-1.5 rounded-full bg-indigo-50/50 backdrop-blur-md border border-indigo-100 text-slate-600 text-xs font-bold tracking-wider uppercase mb-6 inline-block shadow-sm">
+                        <span className="px-4 py-2 rounded-xl bg-white border border-gray-100 text-gray-400 text-[10px] font-bold tracking-[0.2em] uppercase mb-6 inline-block shadow-sm font-geist">
                             Our Ecosystem
                         </span>
                     </motion.div>
 
                     <motion.h2
-                        className="text-4xl sm:text-5xl lg:text-7xl font-black text-center mb-8 sm:mb-10 lg:mb-12 tracking-tight"
+                        className="text-2xl sm:text-3xl lg:text-4xl font-bold text-center mb-6 tracking-tight font-geist text-gray-900"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ ...transition, delay: 0.1 }}
                         viewport={{ once: true }}
                     >
-                        <span className="text-slate-900">World-Class </span>
-                        <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                            Partners
-                        </span>
+                        World-Class Partners
                     </motion.h2>
 
                     <motion.p
-                        className="text-lg text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed"
+                        className="text-base sm:text-lg text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ ...transition, delay: 0.2 }}
@@ -101,8 +84,8 @@ const AnimatedCards = () => {
                     </motion.p>
                 </div>
 
-                {/* Bento Grid with Glassmorphism */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {/* Bento Grid layout */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {partners.map((partner, index) => (
                         <motion.div
                             key={index}
@@ -112,27 +95,13 @@ const AnimatedCards = () => {
                             viewport={{ once: true }}
                             transition={{ ...transition, delay: index * 0.1 }}
                         >
-                            {/* Card - iOS Glass Material */}
-                            <div className={`
-                                h-full rounded-[32px] p-8 
-                                glass-morphism ${partner.hoverBorder}
-                                shadow-[0_8px_30px_rgb(0,0,0,0.04)]
-                                group-hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)]
-                                group-hover:bg-indigo-50/50
-                                transition-all duration-500 ease-out
-                                flex flex-col justify-between
-                                relative overflow-hidden
-                            `}>
-                                {/* Subtle Inner Gradient highlight */}
-                                <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-br ${partner.gradient}`} />
+                            <div className="h-full bg-white rounded-[40px] p-8 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 ease-out flex flex-col justify-between relative overflow-hidden">
+                                {/* Dotted Grid Background on Hover */}
+                                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 dotted-grid pointer-events-none" />
 
-                                {/* Top Glare */}
-                                <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-white/40 to-transparent pointer-events-none" />
-
-                                {/* Content */}
                                 <div className="relative z-10">
                                     {/* Logo Container */}
-                                    <div className={`h-20 w-20 rounded-2xl ${partner.iconBg} flex items-center justify-center mb-8 shadow-inner group-hover:scale-110 transition-transform duration-500`}>
+                                    <div className={`h-20 w-20 rounded-2xl ${partner.iconBg} flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500 shadow-inner overflow-hidden border border-gray-50`}>
                                         <img
                                             src={partner.logo}
                                             alt={partner.name}
@@ -140,28 +109,28 @@ const AnimatedCards = () => {
                                         />
                                     </div>
 
-                                    <h3 className="text-xl font-bold text-slate-900 mb-2">
+                                    <h3 className="text-2xl font-bold text-gray-900 mb-3 font-geist">
                                         {partner.name}
                                     </h3>
 
-                                    <div className="inline-block px-3 py-1 rounded-full bg-slate-100/50 border border-slate-200/50 text-[11px] font-bold text-slate-600 uppercase tracking-wide mb-4 backdrop-blur-sm">
+                                    <div className="inline-block px-3 py-1 rounded-lg bg-gray-50 border border-gray-100 text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-4">
                                         {partner.tag}
                                     </div>
 
-                                    <p className="text-[15px] text-muted-foreground leading-relaxed font-medium group-hover:text-slate-700">
+                                    <p className="text-[15px] text-gray-500 leading-relaxed font-medium group-hover:text-gray-700 transition-colors">
                                         {partner.desc}
                                     </p>
                                 </div>
 
                                 {/* Floating Action Button */}
-                                <div className="relative z-10 mt-8 flex justify-end">
+                                <div className="relative z-10 mt-10 flex justify-end">
                                     <a 
                                         href={partner.link}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="w-10 h-10 rounded-full bg-indigo-50/50 shadow-sm border border-white flex items-center justify-center transform group-hover:scale-110 group-hover:rotate-45 transition-all duration-300 hover:bg-white"
+                                        className="w-12 h-12 rounded-2xl bg-gray-50 shadow-sm border border-gray-100 flex items-center justify-center group-hover:bg-[#126DFB] group-hover:text-white group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300"
                                     >
-                                        <svg className="w-4 h-4 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                         </svg>
                                     </a>

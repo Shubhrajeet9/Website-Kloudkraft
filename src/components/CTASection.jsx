@@ -162,113 +162,109 @@ const CtaSection = ({ isOpen, onClose }) => {
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="fixed bottom-0 left-0 right-0 h-[95vh] md:h-[92vh] bg-[#F8FAFC] rounded-t-[2rem] shadow-2xl z-[9999] overflow-hidden flex flex-col font-sans"
+            className="fixed bottom-0 left-0 right-0 h-[95vh] md:h-[92vh] bg-[#f5f5f5] rounded-t-[2rem] shadow-2xl z-[9999] overflow-hidden flex flex-col font-sans"
           >
             {/* Header */}
-            <div className="relative px-8 py-6 bg-white border-b border-slate-100 flex items-center justify-between shrink-0">
+            <div className="relative px-8 py-6 bg-white border-b border-gray-100 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
-                  <Globe className="w-5 h-5 text-foreground" />
+                <div className="w-10 h-10 rounded-lg bg-[#126DFB] flex items-center justify-center shadow-lg shadow-blue-500/20">
+                  <Globe className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900">
+                  <h2 className="text-xl font-bold text-gray-900 font-geist">
                     Contact Us
                   </h2>
-                  <p className="text-xs text-muted-foreground font-medium">
+                  <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mt-0.5">
                     Start your transformation today
                   </p>
                 </div>
               </div>
               <button
                 onClick={onClose}
-                className="group p-2 rounded-full hover:bg-slate-100 transition-colors"
+                className="group p-2 rounded-full hover:bg-gray-100 transition-colors"
               >
-                <X className="w-6 h-6 text-muted-foreground group-hover:text-slate-600 transition-colors" />
+                <X className="w-6 h-6 text-gray-400 group-hover:text-gray-900 transition-colors" />
               </button>
             </div>
 
             <div className="flex-1 overflow-y-auto">
-              <div className="container mx-auto px-4 sm:px-6 py-8 lg:px-12 max-w-7xl h-full">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 h-full">
+              <div className="container mx-auto px-4 sm:px-6 py-12 lg:px-12 max-w-7xl">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                   {/* LEFT: FORM SECTION (6 cols) */}
                   <div className="lg:col-span-6">
-                    <div className="bg-white p-10 rounded-3xl shadow-sm border border-slate-100 h-full flex flex-col justify-center">
-                      <div className="mb-10">
-                        <h3 className="text-3xl font-bold text-slate-900 mb-3">
+                    <div className="bg-white p-10 rounded-[40px] shadow-sm border border-gray-100 h-full flex flex-col justify-center relative overflow-hidden group/form">
+                      <div className="absolute inset-0 dotted-grid opacity-[0.03] pointer-events-none" />
+                      
+                      <div className="mb-10 relative z-10">
+                        <h3 className="text-4xl font-bold text-gray-900 mb-4 font-geist tracking-tight">
                           Send a Message
                         </h3>
-                        <p className="text-muted-foreground text-lg">
+                        <p className="text-gray-500 text-lg font-medium leading-relaxed">
                           Fill out the form below and our team will get back to
                           you within 24 hours.
                         </p>
                       </div>
 
-                      <form className="space-y-8" onSubmit={handleSubmit}>
+                      <form className="space-y-8 relative z-10" onSubmit={handleSubmit}>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                           <div className="space-y-3">
-                            <label className="text-sm font-bold text-slate-700 uppercase tracking-wide">
+                            <label className="text-xs font-bold text-gray-400 uppercase tracking-widest pl-1">
                               Full Name
                             </label>
-                            <div className="relative group">
-                              <input
-                                type="text"
-                                name="name"
-                                value={formData.name}
-                                onChange={handleChange}
-                                required
-                                className="w-full px-5 py-4 bg-slate-50 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none font-medium text-slate-900 placeholder:text-muted-foreground text-lg"
-                                placeholder="John Doe"
-                              />
-                            </div>
+                            <input
+                              type="text"
+                              name="name"
+                              value={formData.name}
+                              onChange={handleChange}
+                              required
+                              className="w-full px-5 py-4 bg-gray-50/50 rounded-xl border border-gray-100 focus:border-[#126DFB] focus:ring-4 focus:ring-blue-500/5 transition-all outline-none font-medium text-gray-900 placeholder:text-gray-300 text-lg"
+                              placeholder="John Doe"
+                            />
                           </div>
 
                           <div className="space-y-3">
-                            <label className="text-sm font-bold text-slate-700 uppercase tracking-wide">
+                            <label className="text-xs font-bold text-gray-400 uppercase tracking-widest pl-1">
                               Email Address
                             </label>
-                            <div className="relative group">
-                              <input
-                                type="email"
-                                name="email"
-                                value={formData.email}
-                                onChange={handleChange}
-                                required
-                                className="w-full px-5 py-4 bg-slate-50 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none font-medium text-slate-900 placeholder:text-muted-foreground text-lg"
-                                placeholder="john@example.com"
-                              />
-                            </div>
+                            <input
+                              type="email"
+                              name="email"
+                              value={formData.email}
+                              onChange={handleChange}
+                              required
+                              className="w-full px-5 py-4 bg-gray-50/50 rounded-xl border border-gray-100 focus:border-[#126DFB] focus:ring-4 focus:ring-blue-500/5 transition-all outline-none font-medium text-gray-900 placeholder:text-gray-300 text-lg"
+                              placeholder="john@example.com"
+                            />
                           </div>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                           <div className="space-y-3">
-                            <label className="text-sm font-bold text-slate-700 uppercase tracking-wide">
+                            <label className="text-xs font-bold text-gray-400 uppercase tracking-widest pl-1">
                               Mobile Number
                             </label>
-                            <div className="relative group">
-                              <input
-                                type="tel"
-                                name="mobile"
-                                value={formData.mobile}
-                                onChange={handleChange}
-                                required
-                                className="w-full px-5 py-4 bg-slate-50 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none font-medium text-slate-900 placeholder:text-muted-foreground text-lg"
-                                placeholder="+91 98765 43210"
-                              />
-                            </div>
+                            <input
+                              type="tel"
+                              name="mobile"
+                              value={formData.mobile}
+                              onChange={handleChange}
+                              required
+                              className="w-full px-5 py-4 bg-gray-50/50 rounded-xl border border-gray-100 focus:border-[#126DFB] focus:ring-4 focus:ring-blue-500/5 transition-all outline-none font-medium text-gray-900 placeholder:text-gray-300 text-lg"
+                              placeholder="+91 98765 43210"
+                            />
                           </div>
 
                           <div className="space-y-3">
-                            <label className="text-sm font-bold text-slate-700 uppercase tracking-wide">
+                            <label className="text-xs font-bold text-gray-400 uppercase tracking-widest pl-1">
                               Job Title
                             </label>
-                            <div className="relative group">
+                            <div className="relative">
                               <select
                                 name="jobTitle"
                                 value={formData.jobTitle}
                                 onChange={handleChange}
                                 required
-                                className="w-full px-5 py-4 bg-slate-50 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none font-medium text-slate-900 appearance-none cursor-pointer text-lg"
+                                className="w-full px-5 py-4 bg-gray-50/50 rounded-xl border border-gray-100 focus:border-[#126DFB] focus:ring-4 focus:ring-blue-500/5 transition-all outline-none font-medium text-gray-900 appearance-none cursor-pointer text-lg"
                               >
                                 {jobTitles.map((job) => (
                                   <option key={job.value} value={job.value}>
@@ -276,7 +272,7 @@ const CtaSection = ({ isOpen, onClose }) => {
                                   </option>
                                 ))}
                               </select>
-                              <Briefcase className="absolute right-5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none" />
+                              <Briefcase className="absolute right-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-300 pointer-events-none" />
                             </div>
                           </div>
                         </div>
@@ -285,19 +281,18 @@ const CtaSection = ({ isOpen, onClose }) => {
                           <button
                             type="submit"
                             disabled={isSubmitting}
-                            className={`w-full py-5 px-8 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xl rounded-xl shadow-lg shadow-blue-500/30 hover:shadow-blue-500/40 hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-3 ${isSubmitting
-                              ? "opacity-70 cursor-not-allowed"
-                              : ""
-                              }`}
+                            className={`group relative w-full h-16 bg-[#126DFB] text-white font-bold text-xl rounded-2xl shadow-xl shadow-blue-500/10 hover:shadow-blue-500/20 overflow-hidden transition-all duration-300 ${isSubmitting ? "opacity-70 cursor-not-allowed" : "hover:scale-[1.01] active:scale-[0.99]"}`}
                           >
-                            {isSubmitting ? (
-                              "Sending..."
-                            ) : (
-                              <>
-                                Send Message
-                                <ArrowRight className="w-6 h-6" />
-                              </>
-                            )}
+                            <div className="relative h-full flex flex-col justify-center items-center">
+                              <div className="flex items-center gap-2 transition-transform duration-500 ease-[0.16,1,0.3,1] group-hover:-translate-y-[150%]">
+                                {isSubmitting ? "Sending..." : "Send Message"}
+                                {!isSubmitting && <ArrowRight className="w-6 h-6 transition-transform" />}
+                              </div>
+                              <div className="absolute top-[150%] flex items-center gap-2 transition-transform duration-500 ease-[0.16,1,0.3,1] group-hover:-translate-y-[150%]">
+                                {isSubmitting ? "Sending..." : "Send Message"}
+                                {!isSubmitting && <ArrowRight className="w-6 h-6 transition-transform group-hover:translate-x-1" />}
+                              </div>
+                            </div>
                           </button>
                         </div>
 

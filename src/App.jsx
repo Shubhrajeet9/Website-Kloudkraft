@@ -17,19 +17,7 @@ import Kruise360 from "./pages/Kruise360";
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-background text-foreground overflow-hidden relative">
-        {/* Background glow with Framer Motion animation */}
-        <motion.div
-          className="fixed top-0 left-0 w-full h-full pointer-events-none z-[-1] opacity-70"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.7 }}
-          transition={{ duration: 1 }}
-        >
-          <div className="absolute top-[-300px] left-[-300px] hero-glow"></div>
-          <div className="absolute bottom-[-400px] right-[-200px] hero-glow"></div>
-        </motion.div>
-
-        {/* Navigation and Content */}
+      <div className="min-h-screen bg-background text-foreground overflow-hidden relative selection:bg-blue-100 selection:text-blue-900">
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />

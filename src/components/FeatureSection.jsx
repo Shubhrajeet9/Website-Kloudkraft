@@ -28,43 +28,38 @@ const ServiceCard = ({ service, index }) => {
       className="group relative h-full"
     >
       <div
-        className={`h-full bg-white rounded-[32px] p-8 border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 ease-out flex flex-col relative overflow-hidden ${service.borderColorClass}`}
+        className="h-full bg-white rounded-[40px] p-10 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 ease-out flex flex-col relative overflow-hidden"
       >
-        {/* Hover Gradient Background */}
-        <div
-          className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-br ${service.gradient}`}
-        />
+        {/* Dotted Grid Background on Hover */}
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 dotted-grid pointer-events-none" />
 
         {/* Icon Container */}
         <div
-          className={`relative z-10 w-16 h-16 rounded-2xl ${service.iconBg} flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500`}
+          className="relative z-10 w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500"
         >
-          {/* Use explicit text color class from data */}
-          <IconComponent className={`w-8 h-8 ${service.iconColorClass}`} strokeWidth={1.5} />
+          <IconComponent className="w-8 h-8 text-[#126DFB]" strokeWidth={1.5} />
         </div>
 
         {/* Content */}
         <div className="relative z-10 flex-1">
-          <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-black transition-colors">
+          <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors font-geist">
             {service.title}
           </h3>
-          <ul className="space-y-2.5">
+          <ul className="space-y-3">
             {service.description.map((point, i) => (
               <li
                 key={i}
-                className="flex items-start text-[15px] font-medium text-gray-500 group-hover:text-gray-700 transition-colors"
+                className="flex items-start text-[15px] font-medium text-gray-500 group-hover:text-gray-700 transition-colors leading-relaxed"
               >
-                {/* Use explicit bg color class from data */}
-                <span className={`mr-2 mt-1.5 w-1.5 h-1.5 rounded-full ${service.dotColorClass} flex-shrink-0`} />
+                <span className="mr-3 mt-2 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" />
                 {point}
               </li>
             ))}
           </ul>
         </div>
-        
-        {/* Spacer to maintain card height (previously arrow) */}
-        <div className="h-10 mt-6" />
 
+        {/* Decorative subtle blue glow on hover */}
+        <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-blue-400/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       </div>
     </motion.div>
   );
@@ -79,11 +74,6 @@ const FeatureSection = () => {
         "Dedicated program coordinators",
         "Robust issue tracking",
       ],
-      iconBg: "bg-blue-50",
-      iconColorClass: "text-blue-600",
-      dotColorClass: "bg-blue-400",
-      borderColorClass: "group-hover:border-blue-200", // New
-      gradient: "from-blue-50 to-indigo-50/50",
       icon: Headphones,
     },
     {
@@ -93,11 +83,6 @@ const FeatureSection = () => {
         "Custom lab environments",
         "Browser-based access",
       ],
-      iconBg: "bg-purple-50",
-      iconColorClass: "text-purple-600",
-      dotColorClass: "bg-purple-400",
-      borderColorClass: "group-hover:border-purple-200", // New
-      gradient: "from-purple-50 to-fuchsia-50/50",
       icon: Cloud,
     },
     {
@@ -107,11 +92,6 @@ const FeatureSection = () => {
         "Skill-gap insights",
         "Customizable dashboards",
       ],
-      iconBg: "bg-emerald-50",
-      iconColorClass: "text-emerald-600",
-      dotColorClass: "bg-emerald-400",
-      borderColorClass: "group-hover:border-emerald-200", // New
-      gradient: "from-emerald-50 to-green-50/50",
       icon: BarChart3,
     },
     {
@@ -121,11 +101,6 @@ const FeatureSection = () => {
         "AI-powered proctoring",
         "Automated scoring & reports",
       ],
-      iconBg: "bg-orange-50",
-      iconColorClass: "text-orange-600",
-      dotColorClass: "bg-orange-400",
-      borderColorClass: "group-hover:border-orange-200", // New
-      gradient: "from-orange-50 to-amber-50/50",
       icon: ShieldCheck,
     },
     {
@@ -135,11 +110,6 @@ const FeatureSection = () => {
         "Industry-aligned modules",
         "Real-world use cases",
       ],
-      iconBg: "bg-rose-50",
-      iconColorClass: "text-rose-600",
-      dotColorClass: "bg-rose-400",
-      borderColorClass: "group-hover:border-rose-200", // New
-      gradient: "from-rose-50 to-pink-50/50",
       icon: BookOpen,
     },
     {
@@ -149,39 +119,32 @@ const FeatureSection = () => {
         "Supports self-paced reinforcement",
         "Easy to access and review",
       ],
-      iconBg: "bg-cyan-50",
-      iconColorClass: "text-cyan-600",
-      dotColorClass: "bg-cyan-400",
-      borderColorClass: "group-hover:border-cyan-200", // New
-      gradient: "from-cyan-50 to-sky-50/50",
       icon: ClipboardList,
     },
   ];
 
   return (
-    <section id="services" className="bg-gray-50 py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Standardized Homepage Title */}
+    <section id="services" className="bg-[#f5f5f5] py-24 lg:py-32 relative overflow-hidden">
+      {/* Subtle background texture */}
+      <div className="absolute inset-0 dotted-grid opacity-[0.03] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <motion.div
-          className="text-center mb-16 lg:mb-24"
+          className="text-center mb-20 lg:mb-28"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
-            <span className="text-black">Our  </span>
-            <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
-              Services
-            </span>
+          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-8 tracking-tight font-geist">
+            Our <span className="text-[#126DFB]">Services</span>
           </h2>
-          <p className="text-lg text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
-            End-to-end solutions designed to empower your learning ecosystem.
+          <p className="text-lg sm:text-xl text-gray-500 font-medium max-w-3xl mx-auto leading-relaxed">
+            Scalable, secure, and end-to-end solutions designed to empower your learning ecosystem.
           </p>
         </motion.div>
 
-        {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
           {services.map((service, index) => (
             <ServiceCard key={index} service={service} index={index} />
           ))}
@@ -192,3 +155,5 @@ const FeatureSection = () => {
 };
 
 export default FeatureSection;
+
+

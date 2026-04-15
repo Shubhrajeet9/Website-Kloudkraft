@@ -138,14 +138,10 @@ const PartnersSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative py-40 bg-gradient-to-b from-gray-50 to-white overflow-hidden"
+      className="relative py-32 lg:py-48 bg-[#f5f5f5] overflow-hidden"
     >
-      {/* Subtle animated background */}
-      <motion.div
-        className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(59,130,246,0.05),transparent_60%)]"
-        animate={{ backgroundPosition: ["0% 0%", "100% 100%"] }}
-        transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-      />
+      {/* Subtle background texture */}
+      <div className="absolute inset-0 dotted-grid opacity-[0.03] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
         {/* Header */}
@@ -153,35 +149,32 @@ const PartnersSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-12"
+          className="mb-16"
         >
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
-            <span className="text-black">Trusted by </span>
-            <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
-              Industry Leaders
-            </span>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-6 tracking-tight font-geist text-gray-900">
+            Trusted by Industry Leaders
           </h2>
-          <p className="text-lg text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
             Empowering innovation with strategic collaborations worldwide.
           </p>
         </motion.div>
 
         {/* Category buttons */}
-        <div className="flex flex-wrap justify-center gap-3 mb-6">
+        <div className="flex flex-wrap justify-center gap-3 mb-12">
           {PARTNER_CATEGORIES.map((cat, i) => (
             <motion.button
               key={cat.name}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all relative 
+              className={`px-6 py-3 rounded-2xl text-sm font-semibold transition-all relative border
                 ${selectedCategory.name === cat.name
-                  ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20"
-                  : "bg-indigo-50/50 text-gray-700 hover:bg-gray-100 backdrop-blur-lg border border-gray-200"
+                  ? "bg-[#126DFB] text-white border-[#126DFB] shadow-xl shadow-blue-500/20"
+                  : "bg-white text-gray-600 hover:bg-gray-50 border-gray-100 shadow-sm"
                 }`}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ delay: i * 0.04, duration: 0.3 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.2 }}
             >
-              {cat.name}
+              <span className="font-geist">{cat.name}</span>
             </motion.button>
           ))}
         </div>
@@ -204,8 +197,8 @@ const PartnersSection = () => {
                 </div>
 
                 {/* Edge fading */}
-                <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-gray-50 to-transparent pointer-events-none" />
-                <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-gray-50 to-transparent pointer-events-none" />
+                <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#f5f5f5] to-transparent pointer-events-none" />
+                <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#f5f5f5] to-transparent pointer-events-none" />
               </motion.div>
             ) : (
               <motion.div
@@ -219,13 +212,14 @@ const PartnersSection = () => {
                 {partners.map((p, idx) => (
                   <motion.div
                     key={p.name}
-                    className="bg-indigo-50/50 border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-lg backdrop-blur-lg flex items-center justify-center transition-all"
-                    whileHover={{ scale: 1.05 }}
+                    className="bg-white border border-gray-100 rounded-[32px] p-8 shadow-sm hover:shadow-xl transition-all duration-500 flex items-center justify-center relative overflow-hidden group/card"
+                    whileHover={{ scale: 1.05, y: -5 }}
                   >
+                    <div className="absolute inset-0 dotted-grid opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none" />
                     <img
                       src={p.logo}
                       alt={p.name}
-                      className="h-20 w-auto object-contain transition-all duration-300"
+                      className="h-20 w-auto object-contain transition-all duration-300 relative z-10 grayscale hover:grayscale-0"
                     />
                   </motion.div>
                 ))}

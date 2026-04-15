@@ -127,103 +127,101 @@ const Footer = () => {
   );
 
   return (
-    <footer className="relative bg-gray-50 pt-20 pb-64 overflow-hidden">
+    <footer className="relative bg-white pt-24 pb-20 border-t border-gray-100 overflow-hidden group">
       {/* Large Background Watermark */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[10%] pointer-events-none select-none w-full flex justify-center items-center overflow-hidden z-0 opacity-10">
         <div className="flex items-center gap-[0.5vw]">
-          {/* Logo K in Watermark */}
-          <div className="text-[20vw] font-bold bg-gradient-to-b from-gray-900 via-gray-400 to-white bg-clip-text text-transparent tracking-tighter leading-none whitespace-nowrap">
+          <div className="text-[20vw] font-bold bg-gradient-to-b from-gray-900 via-gray-400 to-white bg-clip-text text-transparent tracking-tighter leading-none whitespace-nowrap font-geist">
             KloudKraft
           </div>
         </div>
       </div>
+      
+      <div className="absolute inset-0 dotted-grid opacity-[0.03] pointer-events-none" />
+      
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 relative z-10">
 
-      <div className="w-[96%] sm:w-[96%] md:w-[96%] lg:max-w-[96%] mx-auto relative z-10">
-        {/* Floating Card Container */}
-        <div className="bg-white rounded-[1.5rem] sm:rounded-[2.5rem] shadow-xl shadow-gray-200/50 p-5 sm:p-8 md:p-12 lg:p-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-8 mb-10 sm:mb-16">
-
-            {/* Brand Column */}
-            <div className="lg:col-span-5 space-y-8">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center">
-                  <img src={logo} alt="KloudKraft Logo" className="w-8 h-8 object-contain" />
-                </div>
-                <span className="text-2xl font-bold text-gray-900 tracking-tight">
-
-                  KloudKraft</span>
+          {/* Brand Column */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center border border-gray-100 group-hover:bg-blue-50 transition-colors duration-500">
+                <img src={logo} alt="KloudKraft Logo" className="w-8 h-8 object-contain" />
               </div>
-
-              <p className="text-gray-500 text-lg leading-relaxed max-w-md">
-                Transforming careers through comprehensive, hands-on training programs. Empowering the next generation of cloud experts.
-              </p>
-
-              <div className="flex gap-5">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-gray-900 hover:text-white transition-all duration-300 hover:scale-110"
-                    aria-label={social.name}
-                  >
-                    {social.icon}
-                  </a>
-                ))}
-              </div>
+              <span className="text-3xl font-bold text-gray-900 tracking-tight font-geist">
+                KloudKraft
+              </span>
             </div>
 
-            {/* Links Columns - Pushed to the right */}
-            <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8 lg:pl-12">
-              {mainLinks.map((section, index) => (
-                <div key={index}>
-                  <h3 className="font-semibold text-gray-900 mb-6">{section.title}</h3>
-                  <ul className="space-y-4">
-                    {section.links.map((link, linkIndex) => (
-                      <li key={linkIndex}>
-                        {link.external ? (
-                          <a
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-gray-500 hover:text-gray-900 transition-colors"
-                          >
-                            {link.name}
-                          </a>
-                        ) : (
-                          <Link
-                            to={link.href}
-                            className="text-gray-500 hover:text-gray-900 transition-colors"
-                          >
-                            {link.name}
-                          </Link>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+            <p className="text-gray-500 text-lg font-medium leading-relaxed max-w-md">
+              Transforming careers through comprehensive, hands-on training programs. Empowering the next generation of cloud experts.
+            </p>
+
+            <div className="flex gap-4">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-12 h-12 flex items-center justify-center rounded-2xl bg-gray-50 text-gray-500 hover:bg-[#126DFB] hover:text-white transition-all duration-300 hover:scale-110 border border-gray-100"
+                  aria-label={social.name}
+                >
+                  {social.icon}
+                </a>
               ))}
             </div>
           </div>
 
-          {/* Bottom Bar */}
-          <div className="pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-gray-400 text-sm">
-              © 2025 KloudKraft. All rights reserved.
-            </p>
+          {/* Links Columns - Pushed to the right */}
+          <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8">
+            {mainLinks.map((section, index) => (
+              <div key={index}>
+                <h3 className="font-bold text-gray-900 mb-6 font-geist tracking-wide text-sm uppercase">{section.title}</h3>
+                <ul className="space-y-4">
+                  {section.links.map((link, linkIndex) => (
+                    <li key={linkIndex}>
+                      {link.external ? (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-500 hover:text-[#126DFB] font-medium transition-colors"
+                        >
+                          {link.name}
+                        </a>
+                      ) : (
+                        <Link
+                          to={link.href}
+                          className="text-gray-500 hover:text-[#126DFB] font-medium transition-colors"
+                        >
+                          {link.name}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
 
-            <div className="flex gap-6">
-              {legalLinks.map((link, index) => (
-                <button
-                  key={index}
-                  onClick={link.onClick}
-                  className="text-gray-400 hover:text-gray-900 text-sm transition-colors underline decoration-transparent hover:decoration-gray-900 underline-offset-4"
-                >
-                  {link.name}
-                </button>
-              ))}
-            </div>
+        {/* Bottom Bar */}
+        <div className="mt-16 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+          <p className="text-gray-400 text-sm font-medium">
+            © 2025 KloudKraft. All rights reserved.
+          </p>
+
+          <div className="flex gap-8">
+            {legalLinks.map((link, index) => (
+              <button
+                key={index}
+                onClick={link.onClick}
+                className="text-gray-400 hover:text-[#126DFB] text-sm font-medium transition-colors"
+              >
+                {link.name}
+              </button>
+            ))}
           </div>
         </div>
       </div>

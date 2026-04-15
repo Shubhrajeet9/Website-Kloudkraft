@@ -143,23 +143,31 @@ const StackedTestimonials = ({
   };
 
   return (
-    <div className="bg-gray-50 min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8">
-      <div className="w-full max-w-7xl mx-auto">
-        {/* Dual-Color Title with Responsive Size */}
-        <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black text-center mb-8 sm:mb-10 lg:mb-12 tracking-tight">
-          <span className="text-slate-900">Success </span>
-          <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-            Stories
-          </span>
-        </h2>
+    <div className="bg-[#f5f5f5] py-24 lg:py-32 relative overflow-hidden">
+      {/* Subtle background texture */}
+      <div className="absolute inset-0 dotted-grid opacity-[0.03] pointer-events-none" />
 
-        <p className="text-lg text-gray-500 font-medium text-center max-w-2xl mx-auto leading-relaxed mb-12 sm:mb-16 lg:mb-20">
-          Hear from professionals who have transformed their careers with KloudKraft.
-        </p>
-        <div className="flex flex-col lg:flex-row gap-6 sm:gap-12 lg:gap-24 items-center">
+      <div className="w-full max-w-7xl mx-auto px-6 relative z-10">
+        {/* Dual-Color Title with Responsive Size */}
+        <motion.div
+          className="text-center mb-16 lg:mb-20"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 tracking-tight font-geist text-gray-900">
+            Success Stories
+          </h2>
+          <p className="text-base sm:text-lg text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
+            Hear from professionals who have transformed their careers with KloudKraft.
+          </p>
+        </motion.div>
+
+        <div className="flex flex-col lg:flex-row gap-8 sm:gap-12 lg:gap-24 items-center">
           {/* Stacked Images Section */}
           <div className="relative flex justify-center">
-            <div className="relative w-[70vw] h-[70vw] max-w-[300px] max-h-[300px] sm:w-[60vw] sm:h-[60vw] sm:max-w-[400px] sm:max-h-[400px] lg:w-96 lg:h-96">
+            <div className="relative w-[70vw] h-[70vw] max-w-[300px] max-h-[300px] sm:w-[50vw] sm:h-[50vw] sm:max-w-[380px] sm:max-h-[380px] lg:w-[450px] lg:h-[450px]">
               {propTestimonials.map((testimonial, index) => {
                 const transform = getCardTransform(index);
 
@@ -180,14 +188,14 @@ const StackedTestimonials = ({
                       ease: [0.23, 1, 0.32, 1],
                     }}
                   >
-                    <div className="w-full h-full bg-white rounded-3xl shadow-2xl border border-indigo-100 overflow-hidden relative">
+                    <div className="w-full h-full bg-white rounded-[40px] shadow-2xl border border-gray-100 overflow-hidden relative">
                       <img
                         src={testimonial.image}
                         alt={testimonial.name}
                         className="w-full h-full object-cover"
                         draggable={false}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-gray-900/40 via-transparent to-transparent"></div>
                     </div>
                   </motion.div>
                 );
@@ -196,9 +204,9 @@ const StackedTestimonials = ({
           </div>
 
           {/* Content Section */}
-          <div className="flex flex-col max-w-full sm:max-w-md lg:max-w-lg min-h-[380px] sm:min-h-[350px] lg:min-h-[380px]">
+          <div className="flex flex-col max-w-full sm:max-w-md lg:max-w-xl min-h-[400px]">
             {/* Testimonial Content */}
-            <div className="lg:flex-1">
+            <div className="lg:flex-1 flex flex-col justify-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active}
@@ -206,42 +214,51 @@ const StackedTestimonials = ({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.3 }}
-                  className="space-y-4 sm:space-y-5"
+                  className="space-y-6"
                 >
-                  {/* Name */}
-                  <h3 className="text-2xl sm:text-3xl font-bold text-gray-900">
-                    {propTestimonials[active].name}
-                  </h3>
+                  <div className="space-y-2">
+                    {/* Name */}
+                    <h3 className="text-4xl sm:text-5xl font-bold text-gray-900 font-geist tracking-tight">
+                      {propTestimonials[active].name}
+                    </h3>
 
-                  {/* Designation */}
-                  <p className="text-base sm:text-lg text-gray-500 font-medium">
-                    {propTestimonials[active].designation}
-                  </p>
+                    {/* Designation */}
+                    <p className="text-lg text-[#126DFB] font-bold uppercase tracking-wider font-sans">
+                      {propTestimonials[active].designation}
+                    </p>
+                  </div>
 
                   {/* Quote */}
-                  <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-                    {propTestimonials[active].quote}
-                  </p>
+                  <div className="relative">
+                    <span className="absolute -top-4 -left-6 text-8xl text-blue-500/10 font-serif leading-none select-none">“</span>
+                    <p className="text-xl sm:text-2xl text-gray-500 font-medium leading-[1.6] italic relative z-10">
+                      {propTestimonials[active].quote}
+                    </p>
+                  </div>
                 </motion.div>
               </AnimatePresence>
             </div>
 
             {/* Navigation Arrows - Always at bottom */}
-            <div className="flex gap-4 mt-8 lg:mt-auto lg:pt-4 justify-center lg:justify-start">
+            <div className="flex gap-4 mt-12 lg:mt-auto lg:pt-8 justify-center lg:justify-start">
               <button
                 onClick={handlePrev}
-                className="flex h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 items-center justify-center rounded-full bg-white border border-gray-200 hover:bg-gray-50 transition-colors duration-200 shadow-sm"
+                className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white border border-gray-100 hover:bg-blue-50 hover:text-[#126DFB] hover:border-blue-100 transition-all duration-300 shadow-sm hover:shadow-lg group"
                 aria-label="Previous testimonial"
               >
-                <IconArrowLeft />
+                <div className="group-hover:-translate-x-1 transition-transform">
+                  <IconArrowLeft />
+                </div>
               </button>
 
               <button
                 onClick={handleNext}
-                className="flex h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 items-center justify-center rounded-full bg-white border border-gray-200 hover:bg-gray-50 transition-colors duration-200 shadow-sm"
+                className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white border border-gray-100 hover:bg-blue-50 hover:text-[#126DFB] hover:border-blue-100 transition-all duration-300 shadow-sm hover:shadow-lg group"
                 aria-label="Next testimonial"
               >
-                <IconArrowRight />
+                <div className="group-hover:translate-x-1 transition-transform">
+                  <IconArrowRight />
+                </div>
               </button>
             </div>
           </div>
