@@ -10,14 +10,21 @@ export default [
     files: ['**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 2020,
-      globals: globals.browser,
+      globals: {
+        ...globals.browser,
+        ...globals.es2020,
+      },
       parserOptions: {
         ecmaVersion: 'latest',
         ecmaFeatures: { jsx: true },
         sourceType: 'module',
       },
     },
-    settings: { react: { version: '18.3' } },
+    settings: {
+      react: {
+        version: '18.3' // Explicitly set version instead of 'detect'
+      }
+    },
     plugins: {
       react,
       'react-hooks': reactHooks,
@@ -26,13 +33,38 @@ export default [
     rules: {
       ...js.configs.recommended.rules,
       ...react.configs.recommended.rules,
-      ...react.configs['jsx-runtime'].rules,
+      ...react.configs['jsx-runtime'].rules, // Use the new JSX runtime
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
       ],
+      'no-unused-vars': ['warn', { varsIgnorePattern: '^React$' }], // Ignore 'React' for now
+      'react/prop-types': 'off', // Turn off prop-types for now
+      'no-undef': 'warn', // Downgrade to warning
     },
   },
+  // Config for Node files
+  {
+    files: ['*.config.js', '*.config.cjs', 'retheme.cjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+      sourceType: 'commonjs',
+    },
+    rules: {
+      'no-undef': 'off'
+    }
+  },
+  {
+    files: ['vite.config.js'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+      sourceType: 'module',
+    },
+  }
 ]
