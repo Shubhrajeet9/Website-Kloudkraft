@@ -12,10 +12,10 @@ const NewCTA = ({ onOpen }) => {
     const lineOpacity = useTransform(scrollYProgress, [0, 1], [0.1, 1]);
 
     return (
-        <section ref={containerRef} className="relative flex min-h-[40vh] flex-col items-center justify-center overflow-hidden w-full py-16 bg-white">
+        <section ref={containerRef} className="relative flex min-h-[40vh] flex-col items-center justify-center overflow-hidden w-full py-24 bg-[#0a0a0a]">
             {/* Background glow */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="w-[40rem] h-[12rem] bg-gradient-to-br from-blue-500/10 via-blue-400/5 to-cyan-400/5 rounded-full blur-[70px]" />
+                <div className="w-[40rem] h-[12rem] bg-gradient-to-br from-blue-500/20 via-blue-400/10 to-cyan-400/10 rounded-full blur-[70px]" />
             </div>
 
             {/* Animated decorative top line linked to scroll */}
@@ -24,7 +24,7 @@ const NewCTA = ({ onOpen }) => {
                     style={{
                         width: lineWidth,
                         opacity: lineOpacity,
-                        boxShadow: '0 0 16px rgba(59,130,246,0.6), 0 0 60px rgba(59,130,246,0.3)',
+                        boxShadow: '0 0 16px rgba(59,130,246,0.8), 0 0 60px rgba(59,130,246,0.4)',
                     }}
                     className="h-[4px] rounded-full bg-gradient-to-r from-transparent via-blue-500 to-transparent"
                 />
@@ -36,7 +36,7 @@ const NewCTA = ({ onOpen }) => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8 }}
-                    className="bg-gradient-to-b from-neutral-800 to-neutral-600 py-4 bg-clip-text text-center text-4xl md:text-7xl !leading-[1.15] font-medium font-heading tracking-tight text-transparent"
+                    className="bg-gradient-to-b from-white to-gray-400 py-4 bg-clip-text text-center text-4xl md:text-7xl !leading-[1.15] font-medium font-heading tracking-tight text-transparent"
                 >
                     Build Teams. Grow Careers.
                 </motion.h2>
@@ -46,7 +46,7 @@ const NewCTA = ({ onOpen }) => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8, delay: 0.1 }}
-                    className="text-gray-500 text-[15px] md:text-[17px] mt-6 max-w-2xl mx-auto font-medium leading-relaxed"
+                    className="text-gray-400 text-[15px] md:text-[17px] mt-6 max-w-2xl mx-auto font-medium leading-relaxed"
                 >
                     Hands-on, immersive training designed to elevate technical skills, accelerate individual careers, and drive real-world impact at scale.
                 </motion.p>
