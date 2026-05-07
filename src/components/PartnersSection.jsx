@@ -16,7 +16,7 @@ import evernorthLogo from "../assets/evernorth.png";
 import itcLogo from "../assets/ITC.png";
 import adityaBirlaLogo from "../assets/adityabirla.png";
 import natwestLogo from "../assets/natwest.png";
-import lloydsLogo from "../assets/lloyds.png";
+import lloydsLogo from "../assets/LLoyds.png";
 import relxLogo from "../assets/relx.png";
 
 const PARTNER_CATEGORIES = [
