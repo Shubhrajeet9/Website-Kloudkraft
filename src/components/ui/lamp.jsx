@@ -10,7 +10,7 @@ export const LampContainer = ({
   return (
     <div
       className={cn(
-        "relative flex min-h-[40vh] flex-col items-center justify-center overflow-hidden bg-[#0a0a0a] w-full rounded-md z-0",
+        "relative flex min-h-[80vh] flex-col items-center justify-center overflow-hidden bg-[#0a0a0a] w-full z-0 pt-24",
         className
       )}
     >
@@ -74,7 +74,7 @@ export const LampContainer = ({
         <div className="absolute inset-auto z-40 h-44 w-full -translate-y-[12.5rem] bg-[#0a0a0a] "></div>
       </div>
 
-      <div className="relative z-50 flex -translate-y-80 flex-col items-center px-5">
+      <div className="relative z-50 flex -translate-y-60 flex-col items-center px-5 w-full">
         {children}
       </div>
     </div>
