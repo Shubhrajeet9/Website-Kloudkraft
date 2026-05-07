@@ -20,6 +20,9 @@ module.exports = {
         heading: ['var(--font-aeonik)', 'sans-serif'],
         default: ['var(--font-inter)', 'sans-serif'],
       },
+      backgroundImage: {
+        "gradient-conic": "conic-gradient(var(--conic-position, from 180deg at 50% 50%), var(--tw-gradient-stops))",
+      },
       colors: {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
