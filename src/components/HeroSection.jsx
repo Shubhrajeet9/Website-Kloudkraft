@@ -121,7 +121,7 @@ const Header = () => {
     >
       <h1 className="pb-6 text-4xl sm:text-6xl lg:text-7xl font-extrabold font-apple text-slate-900 leading-[1.15]">
         The Smart Sandbox{" "}
-        <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+        <span className="text-[#B11917]" style={{ fontFamily: "'Averia Serif Libre', serif" }}>
           LabsKraft
         </span>
       </h1>

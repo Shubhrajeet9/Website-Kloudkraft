@@ -129,7 +129,7 @@ const LabsKraftFeatures = () => {
         >
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 tracking-tight">
             Hands-On Modern Labs with{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+            <span className="text-[#B11917]" style={{ fontFamily: "'Averia Serif Libre', serif" }}>
               LabsKraft
             </span>
           </h2>

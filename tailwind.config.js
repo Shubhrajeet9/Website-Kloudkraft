@@ -16,6 +16,10 @@ module.exports = {
       },
     },
     extend: {
+      fontFamily: {
+        heading: ['var(--font-aeonik)', 'sans-serif'],
+        default: ['var(--font-inter)', 'sans-serif'],
+      },
       colors: {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
@@ -96,6 +100,11 @@ module.exports = {
           '0%': { transform: 'translateY(0px) rotate(0deg)' },
           '50%': { transform: 'translateY(-5px) rotate(1deg)' },
           '100%': { transform: 'translateY(0px) rotate(0deg)' },
+        },
+        'border-beam': {
+          '100%': {
+            'offset-distance': '100%',
+          },
         },
       },
       animation: {

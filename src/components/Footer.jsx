@@ -17,9 +17,8 @@ const Footer = () => {
     {
       title: "Program",
       links: [
-        { name: "Labskraft", href: "/products/labskraft" },
-        { name: "Taxila", href: "/products/taxila" },
-        { name: "Kruise360", href: "/products/kruise360" },
+        { name: "KXP", href: "/products/kxp" },
+        { name: "Kruise 360", href: "/products/kruise360" },
         { name: "FAQs", href: "/#faq-section" },
       ],
     },
@@ -28,7 +27,7 @@ const Footer = () => {
       links: [
         { name: "Blog", href: "https://kloudkraft.medium.com/", external: true },
         { name: "About Us", href: "/contact" },
-        { name: "CSR", href: "/explore/csr/sies" },
+        { name: "Explore CSR", href: "/explore/csr/sies" },
       ],
     },
   ];
@@ -153,8 +152,10 @@ const Footer = () => {
               </span>
             </div>
 
-            <p className="text-gray-500 text-lg font-medium leading-relaxed max-w-md">
-              Transforming careers through comprehensive, hands-on training programs. Empowering the next generation of cloud experts.
+            <p className="text-gray-500 text-[15px] font-normal leading-relaxed max-w-sm antialiased">
+              Transforming careers through comprehensive,
+              hands-on training programs. Empowering the next
+              generation of cloud experts.
             </p>
 
             <div className="flex gap-4">
@@ -177,8 +178,8 @@ const Footer = () => {
           <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8">
             {mainLinks.map((section, index) => (
               <div key={index}>
-                <h3 className="font-bold text-gray-900 mb-6 font-geist tracking-wide text-sm uppercase">{section.title}</h3>
-                <ul className="space-y-4">
+                <h3 className="font-bold text-black mb-6 tracking-wider text-[13px] uppercase antialiased">{section.title}</h3>
+                <ul className="space-y-5">
                   {section.links.map((link, linkIndex) => (
                     <li key={linkIndex}>
                       {link.external ? (
@@ -186,14 +187,14 @@ const Footer = () => {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-gray-500 hover:text-[#126DFB] font-medium transition-colors"
+                          className="text-gray-500 hover:text-[#126DFB] text-[15px] transition-colors antialiased"
                         >
                           {link.name}
                         </a>
                       ) : (
                         <Link
                           to={link.href}
-                          className="text-gray-500 hover:text-[#126DFB] font-medium transition-colors"
+                          className="text-gray-500 hover:text-[#126DFB] text-[15px] transition-colors antialiased"
                         >
                           {link.name}
                         </Link>
@@ -208,8 +209,8 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="mt-16 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
-          <p className="text-gray-400 text-sm font-medium">
-            © 2025 KloudKraft. All rights reserved.
+          <p className="text-gray-500 text-sm antialiased">
+            © 2026 KloudKraft. All rights reserved.
           </p>
 
           <div className="flex gap-8">
@@ -217,7 +218,7 @@ const Footer = () => {
               <button
                 key={index}
                 onClick={link.onClick}
-                className="text-gray-400 hover:text-[#126DFB] text-sm font-medium transition-colors"
+                className="text-gray-500 hover:text-[#126DFB] text-sm transition-colors antialiased"
               >
                 {link.name}
               </button>

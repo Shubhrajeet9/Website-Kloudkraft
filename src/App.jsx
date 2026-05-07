@@ -13,6 +13,7 @@ import Labskraft from "@/pages/Labskraft";
 import ContactPage from "@/pages/ContactUs";
 import SIES from "./pages/SIES";
 import Kruise360 from "./pages/Kruise360";
+import About from "./pages/About";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route path="/products/labskraft" element={<Labskraft />} />
           <Route path="/products/kruise360" element={<Kruise360 />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/about" element={<About />} />
 
           {/* Fixed the case sensitivity issue */}
           <Route path="/explore/csr/sies" element={<SIES />} />

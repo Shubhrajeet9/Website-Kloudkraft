@@ -123,22 +123,17 @@ const PartnersSection = () => {
     );
   };
 
-  const getSelectedPartners = () =>
-    selectedCategory.name === "All"
-      ? getAllPartners()
-      : PARTNERS[selectedCategory.name] || [];
-
-  const partners = getSelectedPartners();
-  const isAll = selectedCategory.name === "All";
-  const { firstRow, secondRow } = (() => {
-    const mid = Math.ceil(partners.length / 2);
-    return { firstRow: partners.slice(0, mid), secondRow: partners.slice(mid) };
-  })();
+  const partners = getAllPartners();
+  
+  // Split into chunks of 8 without repeating
+  const row1 = partners.slice(0, 8);
+  const row2 = partners.slice(8, 16);
+  const row3 = partners.slice(16, 24);
 
   return (
     <section
       ref={sectionRef}
-      className="relative py-32 lg:py-48 bg-[#f5f5f5] overflow-hidden"
+      className="relative pt-12 pb-24 lg:pt-20 lg:pb-32 bg-[#f5f5f5] overflow-hidden"
     >
       {/* Subtle background texture */}
       <div className="absolute inset-0 dotted-grid opacity-[0.03] pointer-events-none" />
@@ -149,83 +144,34 @@ const PartnersSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="mb-10"
         >
-          <h2 className="text-2xl sm:text-3xl font-bold mb-6 tracking-tight font-geist text-gray-900">
-            Trusted by Industry Leaders
+          <h2 className="text-sm sm:text-base uppercase tracking-[0.15em] font-medium text-gray-500 font-geist text-center">
+            TRUSTED BY THE BEST IN THE INDUSTRY
           </h2>
-          <p className="text-base sm:text-lg text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
+          {/* <p className="text-base sm:text-lg text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
             Empowering innovation with strategic collaborations worldwide.
-          </p>
+          </p> */}
         </motion.div>
-
-        {/* Category buttons */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {PARTNER_CATEGORIES.map((cat, i) => (
-            <motion.button
-              key={cat.name}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-6 py-3 rounded-2xl text-sm font-semibold transition-all relative border
-                ${selectedCategory.name === cat.name
-                  ? "bg-[#126DFB] text-white border-[#126DFB] shadow-xl shadow-blue-500/20"
-                  : "bg-white text-gray-600 hover:bg-gray-50 border-gray-100 shadow-sm"
-                }`}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-            >
-              <span className="font-geist">{cat.name}</span>
-            </motion.button>
-          ))}
-        </div>
 
         {/* Partner display */}
         <div className="min-h-[300px] flex flex-col justify-center">
-          <AnimatePresence mode="wait">
-            {isAll ? (
-              <motion.div
-                key="all"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.6 }}
-                className="relative"
-              >
-                <div className="space-y-4">
-                  <SlidingPartnerRow partners={firstRow} direction="right" />
-                  <SlidingPartnerRow partners={secondRow} direction="left" />
-                </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="relative"
+          >
+            <div className="space-y-4">
+              {row1.length > 0 && <SlidingPartnerRow partners={row1} direction="right" />}
+              {row2.length > 0 && <SlidingPartnerRow partners={row2} direction="left" />}
+              {row3.length > 0 && <SlidingPartnerRow partners={row3} direction="right" />}
+            </div>
 
-                {/* Edge fading */}
-                <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#f5f5f5] to-transparent pointer-events-none" />
-                <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#f5f5f5] to-transparent pointer-events-none" />
-              </motion.div>
-            ) : (
-              <motion.div
-                key="category"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5 }}
-                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 justify-items-center"
-              >
-                {partners.map((p, idx) => (
-                  <motion.div
-                    key={p.name}
-                    className="bg-white border border-gray-100 rounded-[32px] p-8 shadow-sm hover:shadow-xl transition-all duration-500 flex items-center justify-center relative overflow-hidden group/card"
-                    whileHover={{ scale: 1.05, y: -5 }}
-                  >
-                    <div className="absolute inset-0 dotted-grid opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                    <img
-                      src={p.logo}
-                      alt={p.name}
-                      className="h-20 w-auto object-contain transition-all duration-300 relative z-10 grayscale hover:grayscale-0"
-                    />
-                  </motion.div>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
+            {/* Edge fading */}
+            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#f5f5f5] to-transparent pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#f5f5f5] to-transparent pointer-events-none" />
+          </motion.div>
         </div>
 
         {/* Footer text */}

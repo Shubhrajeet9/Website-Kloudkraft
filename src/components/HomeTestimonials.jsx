@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Arrow icons
@@ -86,7 +86,7 @@ const testimonials = [
 
 const StackedTestimonials = ({
   testimonials: propTestimonials = testimonials,
-  autoplay = false,
+  autoplay = true,
 }) => {
   const [active, setActive] = useState(0);
 
@@ -99,6 +99,14 @@ const StackedTestimonials = ({
       (prev) => (prev - 1 + propTestimonials.length) % propTestimonials.length
     );
   }, [propTestimonials.length]);
+
+  useEffect(() => {
+    if (!autoplay) return;
+    const interval = setInterval(() => {
+      handleNext();
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [autoplay, handleNext]);
 
   const getCardTransform = (index) => {
     const diff = index - active;
@@ -156,12 +164,15 @@ const StackedTestimonials = ({
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 tracking-tight font-geist text-gray-900">
-            Success Stories
+          <h2 className="text-4xl sm:text-4xl lg:text-5xl font-bold mb-6 tracking-tight">
+            <span className="text-black">SUCCESS</span>{" "}
+            <span className="text-black">
+              STORIES
+            </span>
           </h2>
-          <p className="text-base sm:text-lg text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
+          {/* <p className="text-base sm:text-lg text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
             Hear from professionals who have transformed their careers with KloudKraft.
-          </p>
+          </p> */}
         </motion.div>
 
         <div className="flex flex-col lg:flex-row gap-8 sm:gap-12 lg:gap-24 items-center">
@@ -188,14 +199,26 @@ const StackedTestimonials = ({
                       ease: [0.23, 1, 0.32, 1],
                     }}
                   >
-                    <div className="w-full h-full bg-white rounded-[40px] shadow-2xl border border-gray-100 overflow-hidden relative">
-                      <img
-                        src={testimonial.image}
-                        alt={testimonial.name}
-                        className="w-full h-full object-cover"
-                        draggable={false}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-gray-900/40 via-transparent to-transparent"></div>
+                    <div className={`w-full h-full bg-white rounded-[40px] shadow-2xl relative ${index === active ? 'p-[3px] overflow-hidden' : 'border border-gray-100 overflow-hidden'}`}>
+                      {index === active && (
+                        <motion.div
+                          className="absolute inset-[-50%] z-0"
+                          style={{
+                            background: `conic-gradient(from 0deg, transparent 0 280deg, ${['#3b82f6', '#a855f7', '#22c55e'][index % 3]} 360deg)`
+                          }}
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                        />
+                      )}
+                      <div className={`w-full h-full relative z-10 overflow-hidden ${index === active ? 'rounded-[37px]' : 'rounded-[40px]'}`}>
+                        <img
+                          src={testimonial.image}
+                          alt={testimonial.name}
+                          className="w-full h-full object-cover"
+                          draggable={false}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-gray-900/40 via-transparent to-transparent"></div>
+                      </div>
                     </div>
                   </motion.div>
                 );
