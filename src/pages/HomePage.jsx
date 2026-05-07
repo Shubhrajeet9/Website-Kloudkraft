@@ -14,9 +14,8 @@ import NewCTA from "../components/NewCTA";
 // import AnimatedCards from "../components/animatedcards";
 // import FAQSection from "../components/FAQSection";
 
-const HomePage = () => {
+const HomePage = ({ onOpen }) => {
   const location = useLocation();
-  const [isContactOpen, setIsContactOpen] = useState(false);
 
   useEffect(() => {
     // Disable browser restoring scroll position
@@ -45,7 +44,7 @@ const HomePage = () => {
   return (
     <>
       <div id="hero-section">
-        <Hero onOpen={() => setIsContactOpen(true)} />
+        <Hero onOpen={onOpen} />
       </div>
       <PartnersSection />
       <FlagshipPrograms />
@@ -56,12 +55,8 @@ const HomePage = () => {
       {/* <AnimatedCards /> */}
       {/* Client Testimonials Section */}
       <HomeTestimonials />
-      <NewCTA onOpen={() => setIsContactOpen(true)} />
+      <NewCTA onOpen={onOpen} />
       {/* <FAQSection /> */}
-      <CTASection
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-      />
     </>
   );
 };

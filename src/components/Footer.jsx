@@ -3,16 +3,7 @@ import { Link } from "react-router-dom";
 import LegalModal from "./LegalModal";
 import logo from "../assets/Kloudkraft-logo.png";
 
-const Footer = () => {
-  const [activeModal, setActiveModal] = useState(null);
-
-  const openModal = (type) => (e) => {
-    e.preventDefault();
-    setActiveModal(type);
-  };
-
-  const closeModal = () => setActiveModal(null);
-
+const Footer = ({ onOpenPrivacy, onOpenTerms }) => {
   const mainLinks = [
     {
       title: "Program",
@@ -27,14 +18,22 @@ const Footer = () => {
       links: [
         { name: "Blog", href: "https://kloudkraft.medium.com/", external: true },
         { name: "About Us", href: "/contact" },
-        { name: "Explore CSR", href: "/explore/csr/sies" },
+        { name: "Explore CSR", href: "/explore/csr" },
+      ],
+    },
+    {
+      title: "Location",
+      links: [
+        { name: "501, West Avenue, Phase 1", href: "https://www.google.com/maps/place/KloudKraft+Consultancy/@18.5636803,73.8137703,21z/data=!4m6!3m5!1s0x3bc2b9aa5e3d9337:0x1196a3204fd8d33c!8m2!3d18.5636803!4d73.8137703!16s%2Fg%2F11j8m6h65s?hl=en-US&entry=ttu", external: true },
+        { name: "Aundh, Pune - 411067", href: "https://www.google.com/maps/place/KloudKraft+Consultancy/@18.5636803,73.8137703,21z/data=!4m6!3m5!1s0x3bc2b9aa5e3d9337:0x1196a3204fd8d33c!8m2!3d18.5636803!4d73.8137703!16s%2Fg%2F11j8m6h65s?hl=en-US&entry=ttu", external: true },
+        { name: "India", href: "https://www.google.com/maps/place/KloudKraft+Consultancy/@18.5636803,73.8137703,21z/data=!4m6!3m5!1s0x3bc2b9aa5e3d9337:0x1196a3204fd8d33c!8m2!3d18.5636803!4d73.8137703!16s%2Fg%2F11j8m6h65s?hl=en-US&entry=ttu", external: true },
       ],
     },
   ];
 
   const legalLinks = [
-    { name: "Privacy Policy", href: "#", onClick: openModal('privacy') },
-    { name: "Terms & Conditions", href: "#", onClick: openModal('terms') },
+    { name: "Privacy Policy", href: "#", onClick: onOpenPrivacy },
+    { name: "Terms & Conditions", href: "#", onClick: onOpenTerms },
   ];
 
   const socialLinks = [
@@ -67,63 +66,7 @@ const Footer = () => {
     },
   ];
 
-  const privacyContent = (
-    <div className="space-y-6">
-      <p>Last updated: January 2025</p>
-      <section>
-        <h3 className="text-xl font-semibold mb-3 text-gray-900">1. Introduction</h3>
-        <p>KloudKraft ("we," "our," or "us") respects your privacy and is committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website and tell you about your privacy rights and how the law protects you.</p>
-      </section>
-      <section>
-        <h3 className="text-xl font-semibold mb-3 text-gray-900">2. Data We Collect</h3>
-        <p>We may collect, use, store and transfer different kinds of personal data about you which we have grouped together follows:</p>
-        <ul className="list-disc pl-5 mt-2 space-y-1">
-          <li>Identity Data includes first name, last name, username or similar identifier.</li>
-          <li>Contact Data includes email address and telephone numbers.</li>
-          <li>Technical Data includes internet protocol (IP) address, your login data, browser type and version, time zone setting and location, browser plug-in types and versions, operating system and platform.</li>
-        </ul>
-      </section>
-      <section>
-        <h3 className="text-xl font-semibold mb-3 text-gray-900">3. How We Use Your Data</h3>
-        <p>We will only use your personal data when the law allows us to. Most commonly, we will use your personal data in the following circumstances:</p>
-        <ul className="list-disc pl-5 mt-2 space-y-1">
-          <li>To provide the educational services and products you have requested.</li>
-          <li>To manage our relationship with you.</li>
-          <li>To improve our website, products/services, marketing, customer relationships and experiences.</li>
-        </ul>
-      </section>
-      <section>
-        <h3 className="text-xl font-semibold mb-3 text-gray-900">4. Data Security</h3>
-        <p>We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorized way, altered or disclosed.</p>
-      </section>
-    </div>
-  );
 
-  const termsContent = (
-    <div className="space-y-6">
-      <p>Last updated: January 2025</p>
-      <section>
-        <h3 className="text-xl font-semibold mb-3 text-gray-900">1. Agreement to Terms</h3>
-        <p>By accessing our website and using our services, you agree to be bound by these Terms and Conditions. If you do not agree to abide by the terms of this Agreement, you are not authorized to use or access the website and its services.</p>
-      </section>
-      <section>
-        <h3 className="text-xl font-semibold mb-3 text-gray-900">2. Educational Services</h3>
-        <p>KloudKraft provides educational content, workshops, and training programs. While we strive for accuracy, we cannot guarantee that all information is entirely free of errors. The content is provided for educational purposes only.</p>
-      </section>
-      <section>
-        <h3 className="text-xl font-semibold mb-3 text-gray-900">3. Intellectual Property</h3>
-        <p>The content, organization, graphics, design, compilation, magnetic translation, digital conversion and other matters related to the Site are protected under applicable copyrights, trademarks and other proprietary (including but not limited to intellectual property) rights.</p>
-      </section>
-      <section>
-        <h3 className="text-xl font-semibold mb-3 text-gray-900">4. User Conduct</h3>
-        <p>You agree to use our services only for lawful purposes. You are prohibited from posting on or transmitting through the Site any material that is unlawful, harmful, threatening, abusive, harassing, defamatory, vulgar, obscene, sexually explicit, profane, hateful, racially, ethnically, or otherwise objectionable.</p>
-      </section>
-      <section>
-        <h3 className="text-xl font-semibold mb-3 text-gray-900">5. Limitation of Liability</h3>
-        <p>In no event will KloudKraft be liable for any damages, including without limitation direct or indirect, special, incidental, or consequential damages, losses or expenses arising in connection with this site or any linked site or use thereof.</p>
-      </section>
-    </div>
-  );
 
   return (
     <footer className="relative bg-white pt-24 pb-20 border-t border-gray-100 overflow-hidden group">
@@ -227,22 +170,6 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Legal Modals */}
-      <LegalModal
-        isOpen={activeModal === 'privacy'}
-        onClose={closeModal}
-        title="Privacy Policy"
-      >
-        {privacyContent}
-      </LegalModal>
-
-      <LegalModal
-        isOpen={activeModal === 'terms'}
-        onClose={closeModal}
-        title="Terms & Conditions"
-      >
-        {termsContent}
-      </LegalModal>
     </footer>
   );
 };

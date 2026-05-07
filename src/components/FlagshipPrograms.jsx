@@ -12,6 +12,7 @@ const Image = ({ src, alt, className, fill }) => {
         <img
             src={src}
             alt={alt}
+            loading="lazy"
             className={`${className} ${fill ? 'absolute inset-0 w-full h-full' : ''}`}
         />
     );
@@ -98,8 +99,288 @@ const cardEnterVariant = {
     },
 };
 
+const TaxilaAnimation = () => {
+    return (
+        <div className="relative w-full h-full bg-[#0a0a0a] rounded-xl overflow-hidden border border-white/10 shadow-2xl flex flex-col font-sans">
+            {/* Header / Nav */}
+            <div className="h-12 border-b border-white/5 bg-white/[0.02] flex items-center justify-between px-4">
+                <div className="flex items-center gap-3">
+                    <div className="flex gap-1.5">
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/80" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/80" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]/80" />
+                    </div>
+                    <div className="h-4 w-px bg-white/10 mx-2" />
+                    <div className="text-[10px] text-white/40 font-medium tracking-[0.2em] uppercase">Taxila Platform</div>
+                </div>
+                <div className="flex items-center gap-3">
+                    <div className="w-6 h-6 rounded-full bg-white/10 border border-white/10" />
+                </div>
+            </div>
+
+            <div className="flex flex-1 overflow-hidden">
+                {/* Sidebar Mockup */}
+                <div className="w-16 border-r border-white/5 bg-white/[0.01] flex flex-col items-center py-6 gap-6">
+                    {[1, 2, 3, 4].map(i => (
+                        <div key={i} className={`w-8 h-8 rounded-lg border ${i === 1 ? 'bg-blue-500/20 border-blue-500/40 text-blue-400' : 'bg-white/5 border-white/5 text-white/20'} flex items-center justify-center`}>
+                            <div className="w-4 h-4 bg-current rounded-sm opacity-50" />
+                        </div>
+                    ))}
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6 space-y-8 overflow-hidden">
+                    <div className="space-y-2">
+                        <h4 className="text-xl font-bold text-white tracking-tight">Cloud Architecture Masterclass</h4>
+                        <div className="flex items-center gap-2">
+                            <div className="px-2 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-[10px] font-bold text-blue-400 uppercase tracking-wider">Module 4</div>
+                            <div className="text-[10px] text-white/30 uppercase font-medium">8 Lessons Left</div>
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4">
+                        <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-4">
+                            <div className="flex justify-between items-end">
+                                <div className="space-y-1">
+                                    <div className="text-[10px] text-white/40 font-bold uppercase tracking-widest">Your Progress</div>
+                                    <div className="text-2xl font-black text-white">85<span className="text-sm text-white/40 font-medium ml-1">%</span></div>
+                                </div>
+                                <motion.div 
+                                    animate={{ scale: [1, 1.05, 1] }}
+                                    transition={{ repeat: Infinity, duration: 2 }}
+                                    className="px-3 py-1 rounded-lg bg-[#27c93f]/20 border border-[#27c93f]/30 text-[10px] font-black text-[#27c93f] uppercase tracking-tighter"
+                                >
+                                    On Track
+                                </motion.div>
+                            </div>
+                            <div className="relative h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                                <motion.div 
+                                    initial={{ width: "0%" }}
+                                    animate={{ width: "85%" }}
+                                    transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
+                                    className="absolute inset-0 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="space-y-2">
+                            {[
+                                { title: "Introduction to VPC", time: "12:40", active: false, done: true },
+                                { title: "Subnetting Deep Dive", time: "24:15", active: true, done: false },
+                                { title: "Gateways & Routing", time: "18:02", active: false, done: false }
+                            ].map((lesson, i) => (
+                                <motion.div 
+                                    key={i}
+                                    initial={{ opacity: 0, x: -10 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: 0.5 + (i * 0.2) }}
+                                    className={`flex items-center justify-between p-3 rounded-lg border ${lesson.active ? 'bg-white/10 border-white/20' : 'bg-transparent border-transparent opacity-40'}`}
+                                >
+                                    <div className="flex items-center gap-3">
+                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center ${lesson.done ? 'bg-[#27c93f] text-black' : lesson.active ? 'bg-blue-500 text-white' : 'border border-white/20'}`}>
+                                            {lesson.done ? <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="4" d="M5 13l4 4L19 7" /></svg> : <div className="w-1.5 h-1.5 rounded-full bg-current" />}
+                                        </div>
+                                        <span className="text-xs font-semibold text-white/90">{lesson.title}</span>
+                                    </div>
+                                    <span className="text-[10px] font-mono text-white/40">{lesson.time}</span>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+const LabsKraftAnimation = () => {
+    const [code, setCode] = useState("");
+    const fullCode = "def validate_cluster(nodes):\n    return all(n.is_healthy for n in nodes)\n\n# Monitoring active VM metrics\nif __name__ == '__main__':\n    print(validate_cluster(vm_nodes))";
+
+    useEffect(() => {
+        let i = 0;
+        const interval = setInterval(() => {
+            setCode(fullCode.slice(0, i));
+            i++;
+            if (i > fullCode.length) clearInterval(interval);
+        }, 30);
+        return () => clearInterval(interval);
+    }, []);
+
+    return (
+        <div className="relative w-full h-full bg-[#0d0d0d] rounded-xl overflow-hidden border border-white/10 shadow-2xl flex flex-col font-mono">
+            {/* VS Code Style Title Bar */}
+            <div className="h-9 bg-[#1a1a1a] flex items-center justify-between px-3">
+                <div className="flex items-center gap-6">
+                    <div className="flex gap-1.5">
+                        <div className="w-3 h-3 rounded-full bg-[#ff5f56]/20 border border-[#ff5f56]/40" />
+                        <div className="w-3 h-3 rounded-full bg-[#ffbd2e]/20 border border-[#ffbd2e]/40" />
+                        <div className="w-3 h-3 rounded-full bg-[#27c93f]/20 border border-[#27c93f]/40" />
+                    </div>
+                    <div className="flex items-center gap-2 px-3 py-1 bg-[#0d0d0d] rounded-t-md border-x border-t border-white/5 text-[10px] text-white/60">
+                        <div className="w-3 h-3 bg-[#306998] rounded-sm" />
+                        solution.py
+                    </div>
+                </div>
+                <div className="text-[10px] text-white/20 font-bold uppercase tracking-widest">LabsKraft IDE</div>
+            </div>
+
+            <div className="flex flex-1 overflow-hidden">
+                {/* VS Code Side Bar */}
+                <div className="w-12 bg-[#1a1a1a] border-r border-white/5 flex flex-col items-center py-4 gap-4">
+                    {[1, 2, 3, 4].map(i => (
+                        <div key={i} className={`w-6 h-6 opacity-40 ${i === 1 ? 'text-white opacity-100' : 'text-white/20'}`}>
+                            <div className="w-full h-full bg-current rounded opacity-20" />
+                        </div>
+                    ))}
+                </div>
+
+                <div className="flex-1 flex flex-col overflow-hidden">
+                    {/* Editor */}
+                    <div className="flex-1 p-4 relative">
+                        <div className="absolute left-0 top-0 bottom-0 w-10 bg-white/[0.02] border-r border-white/5 flex flex-col items-center py-4 gap-1 text-[10px] text-white/10 font-mono">
+                            {[1, 2, 3, 4, 5, 6, 7].map(i => <div key={i}>{i}</div>)}
+                        </div>
+                        <div className="pl-10">
+                            <pre className="text-[11px] leading-relaxed whitespace-pre-wrap">
+                                <span className="text-[#c678dd]">def</span> <span className="text-[#61afef]">validate_cluster</span>(<span className="text-[#d19a66]">nodes</span>):
+                                <br />
+                                <span className="text-white/80">{code.split('\n')[1] || ''}</span>
+                                <br />
+                                <span className="text-white/20">...</span>
+                            </pre>
+                        </div>
+                    </div>
+
+                    {/* Integrated Terminal */}
+                    <motion.div 
+                        initial={{ y: 20 }}
+                        animate={{ y: 0 }}
+                        className="h-32 bg-[#0a0a0a] border-t border-white/10 p-4 font-mono"
+                    >
+                        <div className="flex items-center gap-2 mb-2">
+                            <div className="text-[10px] text-white/40 font-bold uppercase tracking-widest">Terminal</div>
+                            <div className="flex-1 h-px bg-white/5" />
+                        </div>
+                        <div className="space-y-1">
+                            <div className="flex gap-2 text-[11px]">
+                                <span className="text-green-500">➜</span>
+                                <span className="text-blue-400">~/vm-cluster</span>
+                                <span className="text-white/40">python solution.py</span>
+                            </div>
+                            <motion.div 
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 2.5 }}
+                                className="text-[11px] text-white/80"
+                            >
+                                <span className="text-green-400">Success:</span> Environment metrics validated.
+                            </motion.div>
+                            <motion.div 
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 3 }}
+                                className="flex items-center gap-2"
+                            >
+                                <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                                <span className="text-[10px] text-red-500 font-bold uppercase">Live VM Session Active</span>
+                            </motion.div>
+                        </div>
+                    </motion.div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+const AssessmentAnimation = () => {
+    const [command, setCommand] = useState("");
+    const fullCommand = "sudo kloud-validate --env prod";
+
+    useEffect(() => {
+        let i = 0;
+        const interval = setInterval(() => {
+            setCommand(fullCommand.slice(0, i));
+            i++;
+            if (i > fullCommand.length) clearInterval(interval);
+        }, 60);
+        return () => clearInterval(interval);
+    }, []);
+
+    return (
+        <div className="relative w-full h-full bg-[#050505] rounded-xl overflow-hidden border border-white/10 shadow-2xl flex flex-col font-mono">
+            {/* Terminal Header */}
+            <div className="h-10 bg-white/[0.03] border-b border-white/5 flex items-center justify-between px-4">
+                <div className="flex items-center gap-6">
+                    <div className="flex gap-1.5">
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                    </div>
+                    <div className="text-[10px] text-white/40 font-bold uppercase tracking-[0.2em]">Deployment Audit</div>
+                </div>
+                <div className="text-[10px] text-white/10">zsh — 80x24</div>
+            </div>
+
+            <div className="flex-1 p-6 space-y-6">
+                <div className="flex items-start gap-3">
+                    <span className="text-blue-500 font-bold mt-0.5">➜</span>
+                    <div className="flex-1">
+                        <div className="flex items-center gap-2">
+                            <span className="text-purple-400 font-bold italic">main</span>
+                            <span className="text-white border-r-2 border-white animate-pulse-fast pr-1">
+                                {command}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="space-y-2 pl-6">
+                    {[
+                        { test: "Network Security Audit", time: "124ms" },
+                        { test: "Storage Persistence Check", time: "89ms" },
+                        { test: "IAM Least Privilege Audit", time: "256ms" }
+                    ].map((item, i) => (
+                        <motion.div 
+                            key={i}
+                            initial={{ opacity: 0, x: -5 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 2 + (i * 0.4) }}
+                            className="flex items-center gap-3 text-[11px]"
+                        >
+                            <div className="w-4 h-4 rounded bg-[#27c93f]/20 flex items-center justify-center">
+                                <svg className="w-2.5 h-2.5 text-[#27c93f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="4" d="M5 13l4 4L19 7" /></svg>
+                            </div>
+                            <span className="text-white/60">{item.test}</span>
+                            <div className="flex-1 border-b border-white/5 border-dotted mx-2" />
+                            <span className="text-white/20 font-mono italic">{item.time}</span>
+                        </motion.div>
+                    ))}
+                </div>
+
+                <motion.div 
+                    initial={{ y: 20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 4, type: "spring", damping: 12 }}
+                    className="mt-4 p-4 rounded-xl bg-gradient-to-br from-white/[0.05] to-transparent border border-white/10 flex items-center justify-between shadow-inner"
+                >
+                    <div className="space-y-1">
+                        <div className="text-[10px] text-white/30 font-bold uppercase tracking-widest">Global Readiness</div>
+                        <div className="text-3xl font-black text-white tracking-tighter">98<span className="text-sm text-white/40 font-medium">%</span></div>
+                    </div>
+                    <div className="w-12 h-12 rounded-full border-2 border-[#27c93f]/30 flex items-center justify-center relative">
+                        <div className="absolute inset-0 rounded-full border-t-2 border-[#27c93f] animate-spin-slow" />
+                        <svg className="w-6 h-6 text-[#27c93f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" /></svg>
+                    </div>
+                </motion.div>
+            </div>
+        </div>
+    );
+};
+
 const FlagshipPrograms = () => {
     const [currentWordIndex, setCurrentWordIndex] = useState(0);
+    const [activeTab, setActiveTab] = useState("taxila");
     const words = ["success", "growth", "transformation", "innovation"];
 
     useEffect(() => {
@@ -230,39 +511,57 @@ const FlagshipPrograms = () => {
                         </div>
                     </div>
 
-                    <Tabs defaultValue="taxila" className="w-full">
+                    <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                         <div className="w-full min-h-0 py-2">
                             {/* Tabs centered inside the container */}
                             <div className="flex justify-center mb-4">
-                                <TabsList className="bg-transparent h-auto p-0 gap-8 flex-wrap justify-center">
+                                <TabsList className="bg-transparent h-auto p-0 gap-8 flex-wrap justify-center border-none">
                                     <TabsTrigger
                                         value="taxila"
-                                        className="rounded-full px-6 py-2 text-[15px] font-medium transition-all data-[state=active]:bg-[#2563eb] data-[state=active]:text-white text-gray-500 bg-transparent hover:text-gray-700 shadow-none border-none"
+                                        className="relative rounded-full px-6 py-2 text-[15px] font-medium transition-all text-gray-500 bg-transparent hover:text-gray-700 shadow-none border-none overflow-hidden group"
                                     >
-                                        Taxila LMS
+                                        {activeTab === "taxila" && (
+                                            <motion.div
+                                                layoutId="activeTab"
+                                                className="absolute inset-0 bg-[#2563eb]"
+                                                transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                                            />
+                                        )}
+                                        <span className={`relative z-10 transition-colors duration-300 ${activeTab === "taxila" ? "text-white" : ""}`}>Taxila LMS</span>
                                     </TabsTrigger>
                                     <TabsTrigger
                                         value="labskraft"
-                                        className="rounded-full px-6 py-2 text-[15px] font-medium transition-all data-[state=active]:bg-[#2563eb] data-[state=active]:text-white text-gray-500 bg-transparent hover:text-gray-700 shadow-none border-none"
+                                        className="relative rounded-full px-6 py-2 text-[15px] font-medium transition-all text-gray-500 bg-transparent hover:text-gray-700 shadow-none border-none overflow-hidden group"
                                     >
-                                        LabsKraft
+                                        {activeTab === "labskraft" && (
+                                            <motion.div
+                                                layoutId="activeTab"
+                                                className="absolute inset-0 bg-[#2563eb]"
+                                                transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                                            />
+                                        )}
+                                        <span className={`relative z-10 transition-colors duration-300 ${activeTab === "labskraft" ? "text-white" : ""}`}>LabsKraft</span>
                                     </TabsTrigger>
                                     <TabsTrigger
                                         value="assessment"
-                                        className="rounded-full px-6 py-2 text-[15px] font-medium transition-all data-[state=active]:bg-[#2563eb] data-[state=active]:text-white text-gray-500 bg-transparent hover:text-gray-700 shadow-none border-none"
+                                        className="relative rounded-full px-6 py-2 text-[15px] font-medium transition-all text-gray-500 bg-transparent hover:text-gray-700 shadow-none border-none overflow-hidden group"
                                     >
-                                        AI Assessment
+                                        {activeTab === "assessment" && (
+                                            <motion.div
+                                                layoutId="activeTab"
+                                                className="absolute inset-0 bg-[#2563eb]"
+                                                transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                                            />
+                                        )}
+                                        <span className={`relative z-10 transition-colors duration-300 ${activeTab === "assessment" ? "text-white" : ""}`}>AI Assessment</span>
                                     </TabsTrigger>
                                 </TabsList>
                             </div>
 
                             <TabsContent value="taxila" className="w-full mt-0 outline-none">
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-                                    <div className="relative aspect-[4/3] lg:aspect-[4/3] rounded-none bg-gradient-to-br from-[#7c3aed] to-[#5b21b6] flex items-center justify-center overflow-hidden shadow-2xl order-2 lg:order-1">
-                                        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
-                                        <div className="relative w-[85%] h-[85%] rounded-none overflow-hidden shadow-2xl">
-                                            <Image src={taxilaDashboard} alt="Taxila" fill className="object-cover" />
-                                        </div>
+                                    <div className="relative aspect-[4/3] lg:aspect-[4/3] rounded-none bg-gradient-to-br from-[#7c3aed] to-[#5b21b6] p-4 flex items-center justify-center overflow-hidden shadow-2xl order-2 lg:order-1">
+                                        <TaxilaAnimation />
                                     </div>
                                     <motion.div 
                                         initial={{ opacity: 0, y: 50 }}
@@ -291,11 +590,8 @@ const FlagshipPrograms = () => {
 
                             <TabsContent value="labskraft" className="w-full mt-0 outline-none">
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-                                    <div className="relative aspect-[4/3] lg:aspect-[4/3] rounded-none bg-gradient-to-br from-[#3b82f6] to-[#1e40af] flex items-center justify-center overflow-hidden shadow-2xl order-2 lg:order-1">
-                                        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
-                                        <div className="relative w-[85%] h-[85%] rounded-none overflow-hidden shadow-2xl">
-                                            <Image src={labskraftDashboard} alt="LabsKraft" fill className="object-cover" />
-                                        </div>
+                                    <div className="relative aspect-[4/3] lg:aspect-[4/3] rounded-none bg-gradient-to-br from-[#3b82f6] to-[#1e40af] p-4 flex items-center justify-center overflow-hidden shadow-2xl order-2 lg:order-1">
+                                        <LabsKraftAnimation />
                                     </div>
                                     <motion.div 
                                         initial={{ opacity: 0, y: 50 }}
@@ -324,15 +620,8 @@ const FlagshipPrograms = () => {
 
                             <TabsContent value="assessment" className="w-full mt-0 outline-none">
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-                                    <div className="relative aspect-[4/3] lg:aspect-[4/3] rounded-none bg-gradient-to-br from-[#10b981] to-[#047857] flex items-center justify-center overflow-hidden shadow-2xl order-2 lg:order-1">
-                                        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
-                                        <div className="relative w-[80%] h-[80%] bg-white rounded-none shadow-2xl p-8 flex flex-col gap-4">
-                                            <div className="w-full h-4 bg-gray-100 rounded-none"></div>
-                                            <div className="w-3/4 h-4 bg-gray-100 rounded-none"></div>
-                                            <div className="w-full h-32 bg-purple-50 rounded-none border border-purple-100 flex items-center justify-center">
-                                                <div className="w-12 h-12 rounded-none bg-purple-200 animate-pulse"></div>
-                                            </div>
-                                        </div>
+                                    <div className="relative aspect-[4/3] lg:aspect-[4/3] rounded-none bg-gradient-to-br from-[#10b981] to-[#047857] p-4 flex items-center justify-center overflow-hidden shadow-2xl order-2 lg:order-1">
+                                        <AssessmentAnimation />
                                     </div>
                                     <motion.div 
                                         initial={{ opacity: 0, y: 50 }}

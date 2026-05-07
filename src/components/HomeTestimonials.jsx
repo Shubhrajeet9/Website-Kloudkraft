@@ -1,6 +1,14 @@
 import React, { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+// Testimonial Images
+import bhavanaImg from "../assets/testimonials/bhavana_sonawane.png";
+import akanshaImg from "../assets/testimonials/akansha_bhatia.png";
+import jayeshImg from "../assets/testimonials/jayesh_bhangale.png";
+import shrutiImg from "../assets/testimonials/shruti_wadhwa.png";
+import premalImg from "../assets/testimonials/premal_walhe.png";
+import elyasImg from "../assets/testimonials/elyas.png";
+
 // Arrow icons
 const IconArrowLeft = () => (
   <svg
@@ -32,8 +40,7 @@ const testimonials = [
     id: 1,
     name: "Bhavana Sonawane",
     designation: "Site Reliability Engineer",
-    image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&crop=face",
+    image: bhavanaImg,
     quote:
       "KloudKraft's program completely changed my career trajectory. The practical experience and hands-on learning made the journey engaging and truly valuable.",
   },
@@ -41,8 +48,7 @@ const testimonials = [
     id: 2,
     name: "Akansha Bhatia",
     designation: "Founder & MD at Smart2Deploy",
-    image:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&crop=face",
+    image: akanshaImg,
     quote:
       "We sincerely appreciate the technical excellence of KloudKraft. Their timely support, attention to detail, and professional approach made a significant difference in our operations.",
   },
@@ -50,8 +56,7 @@ const testimonials = [
     id: 3,
     name: "Jayesh Bhangale",
     designation: "Data Engineer",
-    image:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop&crop=face",
+    image: jayeshImg,
     quote:
       "I transitioned into tech with KloudKraft's end-to-end transformation program. The personalized training and expert guidance helped me gain confidence and land my dream role.",
   },
@@ -59,8 +64,7 @@ const testimonials = [
     id: 4,
     name: "Shruti Wadhwa",
     designation: "Data Science SME at NIIT",
-    image:
-      "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400&h=400&fit=crop&crop=face",
+    image: shrutiImg,
     quote:
       "The experience with KloudKraft was excellent. Their platform is robust, the support team is exceptional, and the overall quality of service is truly commendable.",
   },
@@ -68,8 +72,7 @@ const testimonials = [
     id: 5,
     name: "Premal Walhe",
     designation: "Data Engineer",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
+    image: premalImg,
     quote:
       "The unlimited mock interviews and real-world scenarios gave me a genuine advantage. KloudKraft's approach to career preparation is unmatched in the industry.",
   },
@@ -77,8 +80,7 @@ const testimonials = [
     id: 6,
     name: "Elyas",
     designation: "Program Manager at NIIT",
-    image:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face",
+    image: elyasImg,
     quote:
       "KloudKraft's platform is incredibly fast and secure. The stability and performance helped us deliver seamless training sessions to hundreds of professionals.",
   },
@@ -87,6 +89,7 @@ const testimonials = [
 const StackedTestimonials = ({
   testimonials: propTestimonials = testimonials,
   autoplay = true,
+  title,
 }) => {
   const [active, setActive] = useState(0);
 
@@ -164,12 +167,14 @@ const StackedTestimonials = ({
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl sm:text-4xl lg:text-5xl font-bold mb-6 tracking-tight">
-            <span className="text-black">SUCCESS</span>{" "}
-            <span className="text-black">
-              STORIES
-            </span>
-          </h2>
+          {title || (
+            <h2 className="text-4xl sm:text-4xl lg:text-5xl font-bold mb-6 tracking-tight">
+              <span className="text-black">SUCCESS</span>{" "}
+              <span className="text-black">
+                STORIES
+              </span>
+            </h2>
+          )}
           {/* <p className="text-base sm:text-lg text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
             Hear from professionals who have transformed their careers with KloudKraft.
           </p> */}
@@ -214,6 +219,7 @@ const StackedTestimonials = ({
                         <img
                           src={testimonial.image}
                           alt={testimonial.name}
+                          loading="lazy"
                           className="w-full h-full object-cover"
                           draggable={false}
                         />

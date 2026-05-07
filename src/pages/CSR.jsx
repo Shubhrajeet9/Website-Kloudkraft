@@ -11,7 +11,15 @@ import abhisir from "../assets/abhisir.jpg";
 import prasad from "../assets/prasad.jpg";
 import suyash from "../assets/suyash.jpg";
 import NewCTA from "../components/NewCTA";
-import CTASection from "../components/CTASection";
+import HomeTestimonials from "../components/HomeTestimonials";
+
+// Testimonial Images
+import ishaaImg from "../assets/testimonials/ishaa_wagh.png";
+import sahilImg from "../assets/testimonials/sahil_navale.png";
+import tanviImg from "../assets/testimonials/tanvi_more.png";
+import aryanImg from "../assets/testimonials/aryan_singh.png";
+import priyaImg from "../assets/testimonials/priya_sharma.png";
+import rohanImg from "../assets/testimonials/rohan_patel.png";
 
 // 2025 Modern CSS Styles with Enhanced Animations
 const modernStyles = `
@@ -374,7 +382,7 @@ const useIntersectionObserver = (threshold = 0.1) => {
 };
 
 // Fixed Hero Section
-const Hero = () => {
+const Hero = ({ onOpen }) => {
   const [heroRef, isVisible] = useIntersectionObserver(0.3);
 
   return (
@@ -403,15 +411,15 @@ const Hero = () => {
               <h1 className="text-3xl lg:text-6xl font-bold leading-tight">
                 <span className="text-gradient animate-shimmer">KLOUDKRAFT</span>
                 <span className="text-neutral-800 mx-4">×</span>
-                <span className="text-neutral-800">SIES</span>
+                <span className="text-neutral-800 uppercase">INSTITUTE</span>
               </h1>
               <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full"></div>
             </div>
 
             <p className="text-xl text-neutral-600 leading-relaxed max-w-2xl">
-              A strategic collaboration sealed with a Memorandum of Understanding (MoU).
-              KloudKraft and SIES have joined forces to empower students with cutting-edge
-              technology skills for future-ready careers. This partnership aims to bridge
+              A strategic collaboration sealed with a commitment to social impact.
+              KloudKraft and our partners have joined forces to empower students with cutting-edge
+              technology skills for future-ready careers. This initiative aims to bridge
               the gap between academic learning and industry by offering{" "}
               <span className="whitespace-nowrap">hands-on experience</span>,{" "}
               <span className="whitespace-nowrap">expert-led sessions</span>, and{" "}
@@ -421,7 +429,10 @@ const Hero = () => {
 
 
             <div className="flex flex-col sm:flex-row gap-6">
-              <button className="modern-button bg-gradient-to-r from-blue-600 to-blue-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold soft-shadow animate-gradient">
+              <button 
+                onClick={onOpen}
+                className="modern-button bg-gradient-to-r from-blue-600 to-blue-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold soft-shadow animate-gradient"
+              >
                 <span className="relative z-10">Explore Partnership</span>
               </button>
               <button className="modern-button glass-effect border-gradient text-blue-700 px-8 py-4 rounded-2xl text-lg font-semibold">
@@ -439,7 +450,7 @@ const Hero = () => {
               <div className="absolute -inset-4 bg-gradient-to-r from-blue-200/50 to-blue-300/50 rounded-xl blur-lg animate-pulse-gentle"></div>
               <img
                 src={mou}
-                alt="KloudKraft x SIES Partnership"
+                alt="KloudKraft CSR Partnership"
                 className="relative rounded-xl soft-shadow w-full h-auto object-cover"
               />
             </div>
@@ -486,9 +497,9 @@ const CollaborationCard = ({ icon, title, description, delay, index }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   const metrics = [
-    { value: 50, suffix: "+" },
-    { value: 150, suffix: "+" },
-    { value: 25, suffix: "+" }
+    { value: 60, suffix: "+" },
+    { value: 3000, suffix: "+" },
+    { value: 50, suffix: "+" }
   ];
 
   return (
@@ -565,7 +576,7 @@ const Collaboration = () => {
 };
 
 // Enhanced Achievements Section
-const Achievements = () => {
+const Achievements = ({ onOpen }) => {
   const [sectionRef, isVisible] = useIntersectionObserver(0.2);
 
   return (
@@ -618,16 +629,14 @@ const Achievements = () => {
               </ul>
             </div>
 
-            <a
-              href="https://forms.gle/UKXbsbHoiSinSRmz7"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block modern-button bg-gradient-to-r from-blue-600 to-blue-700 text-white py-4 px-8 rounded-2xl body-lg font-semibold soft-shadow animate-gradient"
+            <button
+              onClick={onOpen}
+              className="inline-block modern-button bg-[#126DFB] text-white py-4 px-8 rounded-2xl body-lg font-semibold soft-shadow animate-gradient"
             >
               <span className="relative z-10">
-                Enroll Now <i className="ri-arrow-right-line ml-2"></i>
+                Start Your Transformation <i className="ri-arrow-right-line ml-2"></i>
               </span>
-            </a>
+            </button>
           </div>
 
           <div className={`${isVisible ? 'animate-slide-in-right' : 'opacity-0'}`} style={{ animationDelay: '200ms' }}>
@@ -722,7 +731,7 @@ const Special = () => {
       <div className="container-modern">
         <div className={`text-center space-y-6 mb-16 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
           <h2 className="heading-lg text-neutral-800">
-            What's <span className="text-gradient animate-shimmer">Special</span> for SIES
+            Our <span className="text-gradient animate-shimmer">Special</span> CSR Initiatives
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-blue-600 mx-auto rounded-full"></div>
         </div>
@@ -785,131 +794,69 @@ const TestimonialCard = ({ quote, rating, author }) => (
   </div>
 );
 
-// Enhanced Testimonials Section
+// Enhanced Testimonials Section using Home Component UI
 const Testimonials = () => {
-  const [swiperInstance, setSwiperInstance] = useState(null);
   const [sectionRef, isVisible] = useIntersectionObserver(0.2);
 
-  useEffect(() => {
-    const swiper = new Swiper(".testimonial-swiper", {
-      slidesPerView: 3,
-      spaceBetween: 30,
-      centeredSlides: true,
-      loop: true,
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-      pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-        dynamicBullets: true,
-      },
-      autoplay: {
-        delay: 5000,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true,
-      },
-      effect: 'coverflow',
-      coverflowEffect: {
-        rotate: 15,
-        stretch: 0,
-        depth: 100,
-        modifier: 1.5,
-        slideShadows: false,
-      },
-      breakpoints: {
-        320: { slidesPerView: 1, spaceBetween: 20 },
-        640: { slidesPerView: 2, spaceBetween: 25 },
-        1024: { slidesPerView: 3, spaceBetween: 30 },
-      },
-    });
-
-    setSwiperInstance(swiper);
-    return () => swiper.destroy();
-  }, []);
-
-  const testimonials = [
+  const csrTestimonials = [
     {
-      quote: "Kloud Kraft's seminar was highly informative and well-structured. The speakers were knowledgeable, and the session was engaging with real-world insights. Highly recommended!",
-      rating: "★★★★★",
-      author: "Ishaa Wagh"
+      id: 1,
+      name: "Ishaa Wagh",
+      designation: "Student",
+      image: ishaaImg,
+      quote: "Kloud Kraft's seminar was highly informative and well-structured. The speakers were knowledgeable, and the session was engaging with real-world insights. Highly recommended!"
     },
     {
-      quote: "It was an excellent session by Kloud Kraft. Very well demonstrated. Co-ordinators were quite interactive and helpful. Also the speakers were good.",
-      rating: "★★★★☆",
-      author: "Sahil Navale"
+      id: 2,
+      name: "Sahil Navale",
+      designation: "Student",
+      image: sahilImg,
+      quote: "It was an excellent session by Kloud Kraft. Very well demonstrated. Co-ordinators were quite interactive and helpful. Also the speakers were good."
     },
     {
-      quote: "Just everything was perfect the management, the flow of the class and the speakers too.",
-      rating: "★★★★★",
-      author: "Tanvi More"
+      id: 3,
+      name: "Tanvi More",
+      designation: "Student",
+      image: tanviImg,
+      quote: "Just everything was perfect the management, the flow of the class and the speakers too."
     },
     {
-      quote: "One-to-one hands on concept clearing session wonderful!!",
-      rating: "★★★★★",
-      author: "Aryan Singh"
+      id: 4,
+      name: "Aryan Singh",
+      designation: "Student",
+      image: aryanImg,
+      quote: "One-to-one hands on concept clearing session wonderful!!"
     },
     {
-      quote: "The practical labs were amazing! I learned more in one session than I did in months of theoretical classes. The KloudKraft platform made everything so interactive and easy to understand.",
-      rating: "★★★★★",
-      author: "Priya Sharma"
+      id: 5,
+      name: "Priya Sharma",
+      designation: "Student",
+      image: priyaImg,
+      quote: "The practical labs were amazing! I learned more in one session than I did in months of theoretical classes. The KloudKraft platform made everything so interactive and easy to understand."
     },
     {
-      quote: "Outstanding workshop experience! The instructors were patient and explained complex cloud concepts in a very simple way. I feel confident about pursuing cloud computing now.",
-      rating: "★★★★★",
-      author: "Rohan Patel"
+      id: 6,
+      name: "Rohan Patel",
+      designation: "Student",
+      image: rohanImg,
+      quote: "Outstanding workshop experience! The instructors were patient and explained complex cloud concepts in a very simple way. I feel confident about pursuing cloud computing now."
     }
   ];
 
   return (
-    <section ref={sectionRef} className="section-padding bg-gradient-to-br from-neutral-50 to-blue-50/30 relative overflow-hidden" id="testimonials">
-      {/* Background Elements */}
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-20 left-20 w-96 h-96 bg-blue-100 rounded-full filter blur-3xl animate-float"></div>
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-blue-200 rounded-full filter blur-3xl animate-float" style={{ animationDelay: '3s' }}></div>
-      </div>
-
-      <div className="container-modern relative z-10">
-        <div className={`text-center space-y-8 mb-20 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
-          <h2 className="heading-xl text-gradient animate-shimmer">
-            Voices from SIES
+    <div ref={sectionRef} className={isVisible ? "animate-fade-in-up" : "opacity-0"}>
+      <HomeTestimonials
+        testimonials={csrTestimonials}
+        title={
+          <h2 className="text-4xl sm:text-4xl lg:text-5xl font-bold mb-6 tracking-tight uppercase">
+            <span className="text-black">SUCCESS</span>{" "}
+            <span className="text-[#126DFB]">
+              STORIES
+            </span>
           </h2>
-          <p className="body-lg text-neutral-600 max-w-3xl mx-auto leading-relaxed">
-            Real experiences from our amazing students who have transformed their careers with KloudKraft
-          </p>
-          <div className="w-32 h-1 bg-gradient-to-r from-blue-500 to-blue-600 mx-auto rounded-full"></div>
-        </div>
-
-        <div className="testimonial-slider">
-          <div className="swiper testimonial-swiper">
-            <div className="swiper-wrapper">
-              {testimonials.map((testimonial, index) => (
-                <TestimonialCard key={index} {...testimonial} />
-              ))}
-            </div>
-          </div>
-
-          <div className="flex justify-center items-center gap-12 mt-16">
-            <button
-              className="swiper-button-prev group !text-white !w-16 !h-16 !bg-gradient-to-r !from-blue-500 !to-blue-600 !rounded-full hover:!from-blue-600 hover:!to-blue-700 !transition-all !duration-300 modern-button !soft-shadow !border-2 !border-white"
-              onClick={() => swiperInstance && swiperInstance.slidePrev()}
-            >
-              <i className="ri-arrow-left-line text-xl group-hover:scale-110 transition-transform duration-300"></i>
-            </button>
-
-            <div className="swiper-pagination !position-static !flex !justify-center !gap-2"></div>
-
-            <button
-              className="swiper-button-next group !text-white !w-16 !h-16 !bg-gradient-to-r !from-blue-500 !to-blue-600 !rounded-full hover:!from-blue-600 hover:!to-blue-700 !transition-all !duration-300 modern-button !soft-shadow !border-2 !border-white"
-              onClick={() => swiperInstance && swiperInstance.slideNext()}
-            >
-              <i className="ri-arrow-right-line text-xl group-hover:scale-110 transition-transform duration-300"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
+        }
+      />
+    </div>
   );
 };
 
@@ -978,7 +925,7 @@ const WhatsNext = () => {
       <div className="container-modern">
         <div className={`text-center space-y-6 mb-16 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
           <h2 className="heading-lg text-neutral-800">
-            What's <span className="text-gradient animate-shimmer">Next</span> at SIES
+            What's <span className="text-gradient animate-shimmer">Next</span> in CSR
           </h2>
           <p className="body-lg text-neutral-600 max-w-2xl mx-auto">
             Exciting opportunities and programs coming your way
@@ -1017,111 +964,20 @@ const WhatsNext = () => {
   );
 };
 
-// Simple and Elegant CTA/Footer Section
-const Footer = () => {
-  const [sectionRef, isVisible] = useIntersectionObserver(0.2);
-
+// CSR Footer & CTA Section
+const CSRCTA = ({ onOpen }) => {
   return (
-    <section ref={sectionRef} className="section-padding bg-gradient-to-br from-blue-50/30 to-white border-t border-blue-100">
-      <div className="container-modern">
-        {/* Simple CTA Section */}
-        <div className={`text-center space-y-8 mb-20 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
-          <h2 className="heading-lg text-neutral-800">
-            Ready to <span className="text-gradient">Transform</span> Your Future?
-          </h2>
-          <p className="body-lg text-neutral-600 max-w-2xl mx-auto">
-            Join thousands of students who have already started their journey with KloudKraft
-          </p>
-
-          <div className="pt-6">
-            <a
-              href="https://forms.gle/UKXbsbHoiSinSRmz7"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block modern-button bg-gradient-to-r from-blue-500 to-blue-600 text-white px-10 py-4 rounded-2xl text-lg font-semibold soft-shadow animate-gradient"
-            >
-              <span className="relative z-10">
-                Start Your Journey Today
-                <i className="ri-arrow-right-line ml-2"></i>
-              </span>
-            </a>
-          </div>
-        </div>
-
-        {/* Contact Information */}
-        <div className={`modern-grid modern-grid-3 mb-16 ${isVisible ? 'animate-scale-in' : 'opacity-0'}`} style={{ animationDelay: '200ms' }}>
-          <div className="text-center glass-effect rounded-2xl p-6 border-gradient">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl mx-auto mb-4 flex items-center justify-center">
-              <i className="ri-mail-line text-xl text-white"></i>
-            </div>
-            <h3 className="font-semibold text-neutral-800 mb-2">Email Us</h3>
-            <a href="mailto:People@KloudKraft.in" className="text-blue-600 hover:text-blue-700 transition-colors">
-              People@KloudKraft.in
-            </a>
-          </div>
-
-          <div className="text-center glass-effect rounded-2xl p-6 border-gradient">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl mx-auto mb-4 flex items-center justify-center">
-              <i className="ri-chat-3-line text-xl text-white"></i>
-            </div>
-            <h3 className="font-semibold text-neutral-800 mb-2">Quick Inquiry</h3>
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSeC7YZKbZsqcRhaGafXPAazMXJ7u6jC6_QDCFjPWj7CXue4Rw/viewform"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 hover:text-blue-700 transition-colors"
-            >
-              Contact Form
-            </a>
-          </div>
-
-          <div className="text-center glass-effect rounded-2xl p-6 border-gradient">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl mx-auto mb-4 flex items-center justify-center">
-              <i className="ri-phone-line text-xl text-white"></i>
-            </div>
-            <h3 className="font-semibold text-neutral-800 mb-2">Schedule Call</h3>
-            <button className="text-blue-600 hover:text-blue-700 transition-colors">
-              Book Consultation
-            </button>
-          </div>
-        </div>
-
-        {/* Statistics */}
-        <div className={`glass-effect rounded-2xl p-8 border-gradient mb-16 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`} style={{ animationDelay: '400ms' }}>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div className="space-y-2">
-              <div className="text-3xl font-bold text-gradient">
-                <CountUp end={500} suffix="+" />
-              </div>
-              <p className="text-neutral-600 font-medium">Students Trained</p>
-            </div>
-            <div className="space-y-2">
-              <div className="text-3xl font-bold text-gradient">
-                <CountUp end={50} suffix="+" />
-              </div>
-              <p className="text-neutral-600 font-medium">Workshops</p>
-            </div>
-            <div className="space-y-2">
-              <div className="text-3xl font-bold text-gradient">
-                <CountUp end={95} suffix="%" />
-              </div>
-              <p className="text-neutral-600 font-medium">Success Rate</p>
-            </div>
-            <div className="space-y-2">
-              <div className="text-3xl font-bold text-gradient">
-                <CountUp end={25} suffix="+" />
-              </div>
-              <p className="text-neutral-600 font-medium">Partners</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <NewCTA 
+      onOpen={onOpen}
+      title={<>Empowering Futures. <br className="md:hidden" />Driving Change.</>}
+      description="Join our Corporate Social Responsibility initiatives and help us bridge the digital divide through education and technology."
+    />
   );
 };
 
 // Main SIES Component
-const SIES = () => {
+// Main CSR Component
+const CSR = ({ onOpen }) => {
   useEffect(() => {
     // Add modern styles to head
     const styleSheet = document.createElement("style");
@@ -1151,15 +1007,15 @@ const SIES = () => {
 
   return (
     <div className="overflow-x-hidden bg-white">
-      <Hero />
+      <Hero onOpen={onOpen} />
       <Collaboration />
-      <Achievements />
+      <Achievements onOpen={onOpen} />
       <Special />
       <Testimonials />
       <WhatsNext />
-      <Footer />
+      <CSRCTA onOpen={onOpen} />
     </div>
   );
 };
 
-export default SIES;
+export default CSR;

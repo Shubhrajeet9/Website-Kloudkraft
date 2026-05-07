@@ -65,6 +65,7 @@ const FlipCard = ({ data, delay }) => (
                     <img
                         src={data.image}
                         alt={data.title}
+                        loading="lazy"
                         className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />

@@ -20,12 +20,12 @@ const MenuButton = ({ isOpen, onClick }) => (
 );
 
 // Animated Demo Button for Navbar
-const NavbarDemoButton = () => {
+const NavbarDemoButton = ({ onOpen }) => {
   const [hovered, setHovered] = useState(false);
 
   return (
-    <Link
-      to="/contact"
+    <button
+      onClick={onOpen}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="hidden md:flex items-center justify-center px-5 py-2 text-[14px] font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-full shadow-md hover:shadow-lg shadow-blue-600/20 transition-all duration-300 relative overflow-hidden"
@@ -52,11 +52,11 @@ const NavbarDemoButton = () => {
           Book a Call →
         </span>
       </div>
-    </Link>
+    </button>
   );
 };
 
-const Navbar = () => {
+const Navbar = ({ onOpen }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const { pathname } = useLocation();
@@ -65,7 +65,7 @@ const Navbar = () => {
     { label: "Home", path: "/" },
     { label: "KXP", path: "/products/kxp" },
     { label: "Kruise 360", path: "/products/kruise360" },
-    { label: "Explore CSR", path: "/explore/csr/sies" },
+    { label: "Explore CSR", path: "/explore/csr" },
     { label: "About Us", path: "/contact" },
   ];
 
@@ -178,7 +178,7 @@ const Navbar = () => {
 
           {/* CTA Button */}
           <div className="flex items-center gap-2 pr-1">
-            <NavbarDemoButton />
+            <NavbarDemoButton onOpen={onOpen} />
 
             {/* Mobile Toggle */}
             <MenuButton isOpen={mobileMenuOpen} onClick={toggleMobileMenu} />
@@ -241,13 +241,15 @@ const Navbar = () => {
 
                 {/* Footer CTA */}
                 <div className="mt-auto pt-6 border-t border-gray-200/50">
-                  <Link
-                    to="/contact"
-                    onClick={closeMobileMenu}
+                  <button
+                    onClick={() => {
+                      closeMobileMenu();
+                      onOpen();
+                    }}
                     className="w-full flex items-center justify-center px-6 py-4 text-lg font-bold text-white bg-gray-900 hover:bg-blue-600 rounded-2xl shadow-xl shadow-gray-900/20 transition-colors"
                   >
                     Book Demo
-                  </Link>
+                  </button>
                 </div>
               </div>
             </motion.div>
