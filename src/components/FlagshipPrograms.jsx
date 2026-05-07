@@ -110,7 +110,7 @@ const FlagshipPrograms = () => {
     }, []);
 
     return (
-        <section className="py-16 bg-gray-50 relative overflow-hidden">
+        <section className="py-16 bg-[#f5f5f5] relative overflow-hidden">
             {/* Background glowing orb entry animation */}
             <motion.div
                 initial={{ opacity: 0, scale: 0.5 }}

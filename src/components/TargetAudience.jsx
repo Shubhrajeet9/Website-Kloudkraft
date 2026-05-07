@@ -96,7 +96,7 @@ const FlipCard = ({ data, delay }) => (
 
 const TargetAudience = () => {
     return (
-        <section className="py-16 bg-[#f0f5ff]">
+        <section className="py-16 bg-white">
             <MaxWidthWrapper>
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
